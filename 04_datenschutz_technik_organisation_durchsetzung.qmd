@@ -1,8 +1,9 @@
 ---
-title: "Datenschutzrecht"
+title: "Datenschutzrecht IV"
 subtitle: "Technik, Organisation und Durchsetzung"
 date: last-modified
 lang: de
+toc-depth: 2
 
 # Autoren-Daten
 author:
@@ -12,127 +13,183 @@ author:
     affiliation: THWS FIW
 
 # Semester-Daten
-semester: "SoSe 26"
+semester: "SoSe 27"
 course: "ELSI und Digitalisierung"
-version: "1.0"
+version: "2.0"
+faculty: "Fakultät Informatik und Wirtschaftsinformatik"
 
 # --- Ausgabe-Formate ---
-format: handout-typst
+format:
+  moodle-html: default
+  reader-typst: default
 ---
 
-# Datenschutzcompliance in der Praxis
+::: {.callout-tip title="Lernziele"}
+Nach diesem Kapitel können Sie:
 
-Das fortschrittlichste Datenschutzrecht bleibt ein zahnloser Tiger, solange es nicht durch robuste Technik und organisatorishe Maßnahmen flankiert und vor allem schlagkräftig durchgesetzt wird. Die DSGVO belässt es daher nicht bei abstrakten Vorgaben zur rechtmäßigen Verarbeitung, sondern zwingt Unternehmen zur proaktiven technischen Absicherung ihrer Systeme. Wer bei der Compliance spart, dem drohen empfindliche Sanktionen. Diese Einheit skizziert die organisatorischen und technischen Pflichten und beleuchtet das scharfe Sanktionsregime Europas.
+- die Rechenschaftspflicht als Strukturprinzip erklären und bestimmen, wann ein Verzeichnis von Verarbeitungstätigkeiten und wann eine Datenschutz-Folgenabschätzung zu führen ist,
+- die Anforderungen an technische und organisatorische Maßnahmen nach dem Stand der Technik erläutern und die Gewährleistungsziele des Standard-Datenschutzmodells auf konkrete Maßnahmen abbilden,
+- Privacy by Design und Privacy by Default auf eine Systemgestaltung anwenden und an einem realen Interface begründen, woran die Umsetzung scheitert,
+- die Melde- und Benachrichtigungspflichten nach einer Datenschutzverletzung prüfen, einschließlich Fristen und Risikoschwellen,
+- die Benennungspflicht, die Stellung und die Grenzen des Datenschutzbeauftragten bestimmen,
+- das Durchsetzungs- und Sanktionssystem der DSGVO beurteilen und in einem Fall die in Betracht kommenden Rechtsfolgen kumulativ benennen.
+:::
 
-## Technischer und organisatorischer Datenschutz
+Drei Einheiten lang ging es um Rechte und Pflichten auf dem Papier. Diese letzte Einheit fragt, was daraus in der Wirklichkeit wird. Denn das fortschrittlichste Datenschutzrecht bleibt wirkungslos, solange es nicht in Technik und Organisation übersetzt und notfalls erzwungen wird.
 
-In der betrieblichen Praxis konvergieren die Welten der IT-Sicherheit und der Datenschutz-Compliance, auch wenn sie juristisch zu trennen sind. Die Datensicherheit (Informationssicherheit) zielt institutionell auf den Schutz von Hardware, Software und Datenbeständen gegen Verlust, Zerstörung oder Missbrauch durch Unbefugte. Der Datenschutz hingegen nimmt zwingend die natürliche Person ins Visier und schützt sie vor Persönlichkeitsrechtsverletzungen. Ihre zentrale Schnittmenge bildet [Art. 32 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679) betreffend die Sicherheit der Verarbeitung.
+Der rote Faden ist dabei ein Grundsatz, den Sie schon kennen: die **Rechenschaftspflicht** aus Art. 5 Abs. 2 DSGVO. Sie verlangt vom Verantwortlichen nicht nur, dass er rechtmäßig verarbeitet, sondern dass er das auch **nachweisen kann**. Alles, was jetzt folgt — Verzeichnisse, Folgenabschätzungen, technische Maßnahmen, Meldepflichten, der Datenschutzbeauftragte —, ist Ausbuchstabierung dieser einen Beweislastregel. Und am Ende steht die Frage, was passiert, wenn der Nachweis misslingt.
 
-Verantwortliche und Auftragsverarbeiter müssen geeignete technische und organisatorische Maßnahmen ("TOMs") implementieren, um ein dem Risiko der konkreten Verarbeitung angemessenes Schutzniveau zu gewährleisten.
+## Rechenschaft und Dokumentation
+
+Art. 24 DSGVO formuliert die Generalpflicht: Der Verantwortliche muss geeignete technische und organisatorische Maßnahmen umsetzen, um sicherzustellen *und den Nachweis dafür erbringen zu können*, dass die Verarbeitung der Verordnung entspricht. Das ist der Grund für den Dokumentationsaufwand, über den in der Praxis geklagt wird — er ist kein bürokratischer Selbstzweck, sondern die unmittelbare Folge der umgekehrten Beweislast.
+
+::: {.flip-card}
+#### Rechenschaftspflicht (Accountability)
+Nicht die Aufsichtsbehörde muss den Verstoß beweisen, sondern der Verantwortliche die Einhaltung (Art. 5 Abs. 2, Art. 24 DSGVO). Jede Compliance-Pflicht der Verordnung lässt sich auf diese Beweislastumkehr zurückführen.
+:::
+
+Das zentrale Instrument ist das **Verzeichnis von Verarbeitungstätigkeiten** (VvT) nach [Art. 30 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}. Darin dokumentiert die Organisation jede Verarbeitung mit Zweck, Datenkategorien, Empfängern, Löschfristen und einer allgemeinen Beschreibung der Sicherheitsmaßnahmen. Es ist zugleich internes Steuerungsinstrument und das Erste, was eine Aufsichtsbehörde anfordert.
+
+Art. 30 Abs. 5 enthält zwar eine Ausnahme für Organisationen mit weniger als 250 Beschäftigten — diese läuft praktisch aber fast immer leer. Denn sie entfällt bereits, wenn die Verarbeitung ein Risiko für die Betroffenen birgt, wenn sie **nicht nur gelegentlich** erfolgt oder wenn besondere Datenkategorien betroffen sind. Jedes Unternehmen mit laufender Kunden- oder Personalverwaltung erfüllt die Rückausnahme.
+
+Eine Stufe schärfer greift die **Datenschutz-Folgenabschätzung** (DSFA) nach [Art. 35 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}. Sie ist durchzuführen, *bevor* eine Verarbeitung beginnt, die voraussichtlich ein **hohes Risiko** für die Rechte und Freiheiten natürlicher Personen zur Folge hat. Abs. 3 nennt drei Regelbeispiele, die Sie sich merken sollten, weil sie genau die Technologien treffen, um die es in diesem Modul geht:
+
+- systematische und umfassende Bewertung persönlicher Aspekte durch automatisierte Verarbeitung einschließlich **Profiling**, auf die sich Entscheidungen mit erheblicher Wirkung stützen,
+- umfangreiche Verarbeitung **besonderer Datenkategorien** (Art. 9) oder von Strafdaten (Art. 10),
+- systematische umfangreiche **Überwachung öffentlich zugänglicher Bereiche**.
+
+Ergänzt wird das durch die Muss-Liste der Datenschutzkonferenz vom 17.10.2018 mit siebzehn weiteren Konstellationen. Inhaltlich verlangt Abs. 7 eine systematische Beschreibung der Verarbeitung, eine Notwendigkeits- und Verhältnismäßigkeitsprüfung, eine Risikoanalyse und die geplanten Abhilfemaßnahmen. Bleibt danach ein hohes Restrisiko bestehen, muss der Verantwortliche nach Art. 36 DSGVO vorab die Aufsichtsbehörde konsultieren. Für KI-Systeme mit Personenbezug ist die DSFA damit faktisch der Regelfall — und sie ist methodisch mit der Grundrechte-Folgenabschätzung des KI-Rechts verwandt.
+
+## Technik und Gestaltung
+
+Die Dokumentation sagt, was geschieht. [Art. 32 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} sagt, wie es abgesichert sein muss. Verantwortliche und Auftragsverarbeiter haben geeignete **technische und organisatorische Maßnahmen** — kurz TOMs — zu treffen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten. Die Norm nennt beispielhaft Pseudonymisierung und Verschlüsselung, die Fähigkeit, Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit der Systeme sicherzustellen, die rasche Wiederherstellbarkeit nach einem Zwischenfall sowie ein Verfahren zur regelmäßigen Überprüfung der Wirksamkeit.
+
+Die Doppelbezeichnung ist wörtlich zu nehmen: *Technische* Maßnahmen wirken am System selbst — Verschlüsselung, Zugriffsprotokollierung, Netzsegmentierung. *Organisatorische* Maßnahmen regeln das Verhalten der Beteiligten — Berechtigungskonzepte, Schulungen, Vier-Augen-Prinzip. Beides zusammen ergibt erst ein Schutzniveau; die beste Verschlüsselung hilft nicht, wenn alle dasselbe Passwort kennen.
+
+Maßstab ist der **Stand der Technik**. Dieser unbestimmte Rechtsbegriff liegt bewusst zwischen zwei anderen Stufen: oberhalb der „allgemein anerkannten Regeln der Technik" (etablierte, womöglich veraltete Praxis) und unterhalb des „Standes von Wissenschaft und Forschung" (unerprobte Spitzentechnik). Gemeint ist der Entwicklungsstand fortschrittlicher Verfahren, die sich in der Praxis *bewährt* haben. Der Begriff ist dynamisch: Was heute genügt, kann morgen unzureichend sein — Verschlüsselungsverfahren altern.
 
 ::: {.details}
-#### Der "Stand der Technik" und das SDM
-Maßgeblich für die Beurteilung der IT-Sicherheitsmaßnahmen ist der „Stand der Technik“. Dieser Begriff meint den Entwicklungsstand fortschrittlicher Verfahren, die sich in der Praxis bewährt haben – in Abgrenzung zum rudimentären „Stand der allgemeinen Praxis“ oder dem noch unerprobten „Stand der Wissenschaft“ - wäre dies gefordert, müssten Sie deutlich mehr tun, als nur etablierte Industriestandards umzusetzen. 
+#### Exkurs: Das Standard-Datenschutzmodell
+Zur Übersetzung der abstrakten Rechtspflicht in konkrete Maßnahmen dient in der Aufsichtspraxis das **Standard-Datenschutzmodell (SDM)**, entwickelt von der Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder. Es formuliert sieben **Gewährleistungsziele**: Datenminimierung, Verfügbarkeit, Integrität, Vertraulichkeit, Nichtverkettung, Transparenz und Intervenierbarkeit.
 
-Zur konzeptionellen Umsetzung dient in der behördlichen Praxis häufig das Standard-Datenschutzmodell (SDM). Es definiert übergeordnete Gewährleistungsziele: Datenminimierung, Verfügbarkeit, Integrität, Vertraulichkeit, Nichtverkettung, Transparenz und Intervenierbarkeit. So garantiert Integrität beispielsweise die Vollständigkeit und unverfälschte Richtigkeit der Verarbeitung, während Nichtverkettung technisch verhindert, dass Daten, die für völlig unterschiedliche Zwecke erhoben wurden, unzulässig zusammengeführt werden. Das SDM spezifiziert diese Ziele weiter in konkrete Anforderungen an die Systemarchitektur und die Verarbeitungsprozesse. Die jeweils aktuelle Fassung findet sich auf den Webseiten des [Landesbeauftragten für Datenschutz und Infromationsfreiheit Mecklenburg-Vorpommern](https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/)
+Drei davon lohnen eine genauere Betrachtung. *Integrität* sichert die Vollständigkeit und Unverfälschtheit der Verarbeitung. *Nichtverkettung* verhindert technisch, dass Daten, die für unterschiedliche Zwecke erhoben wurden, zusammengeführt werden — es ist die technische Entsprechung der Zweckbindung aus Kapitel 1. *Intervenierbarkeit* sorgt dafür, dass die Betroffenenrechte aus Kapitel 3 überhaupt umsetzbar sind: Ein System, aus dem sich einzelne Datensätze nicht löschen lassen, macht Art. 17 DSGVO zur Fiktion. Die jeweils aktuelle Fassung veröffentlicht der [Landesbeauftragte für Datenschutz und Informationsfreiheit Mecklenburg-Vorpommern](https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/){target="_blank"}.
 :::
-
-Erkunden Sie im folgenden Widget, mit welchen konkreten technischen und organisatorischen Maßnahmen (TOMs) die abstrakten Gewährleistungsziele des SDM in der Praxis umgesetzt werden:
 
 ::: {.widget}
-<iframe src="widgets/kapitel-04/widget-toms-sdm.html"
-        width="100%" height="600px" frameborder="0"
-        title="Interaktives Widget zu Sicherheitsmaßnahmen und Schutzzielen">
-</iframe>
+<iframe src="widgets/kapitel-04/widget-toms-sdm.html" width="100%" height="600px" frameborder="0" title="Technische und organisatorische Maßnahmen und die Gewährleistungsziele des SDM"></iframe>
 :::
 
-### Privacy by Design und Privacy by Default
+Während Art. 32 die laufende Sicherheit adressiert, verschiebt [Art. 25 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} den Schutz nach vorn — in die Konzeptions- und Voreinstellungsphase. **Privacy by Design** (Abs. 1) verlangt, die Datenschutzgrundsätze schon bei der Festlegung der Mittel wirksam umzusetzen; **Privacy by Default** (Abs. 2) verlangt Voreinstellungen, bei denen ohne Zutun der betroffenen Person nur die für den Zweck erforderlichen Daten verarbeitet werden — hinsichtlich Menge, Verarbeitungsumfang, Speicherdauer und Zugänglichkeit.
 
-Ein zentraler Innovationsansatz der DSGVO manifestiert sich darüber hinaus in [Art. 25 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679), der Softwareentwicklung und Systemarchitektur unmittelbar an rechtliche Maßstäbe bindet.
+Hier schließt sich der Bogen zu den Einheiten 3 und 4 dieses Moduls. Was wir dort normativ als Gestaltungsmacht diskutiert haben — Affordances, Defaults, Nudges —, ist in Art. 25 zur durchsetzbaren Rechtspflicht geworden. Der Gesetzgeber hat die Einsicht, dass Voreinstellungen Verhalten steuern, in eine Norm übersetzt.
 
-::: {.flip-card}
-#### Privacy by Design
-Datenschutz durch Technikgestaltung. Der Datenschutz muss bereits bei der initialen Softwareentwicklung und Systemkonzeption von Beginn an als Kernelement implementiert werden (z. B. durch strikte Zugriffsrestriktionen).
-:::
+Dass daran viel hängt, zeigt der Facebook-Scraping-Komplex: Zur Voreinstellung, nach der jedes Profil anhand der Telefonnummer auffindbar war, hat der BGH einen deutlichen Hinweis gegeben: Sie dürfte unter anderem den Anforderungen des Art. 25 Abs. 2 DSGVO nicht genügt haben (BGH, Urt. v. 18.11.2024, Az. VI ZR 10/24, Rn. 86); die irische Aufsichtsbehörde hatte in dem Komplex bereits 2022 ein Bußgeld von 265 Millionen Euro verhängt.
 
-::: {.flip-card}
-#### Privacy by Default
-Datenschutz durch datenschutzfreundliche Voreinstellungen. Eine Software oder App muss in ihrer konfigurativen Grundeinstellung maximalen Datenschutz bieten.
-:::
+## Wenn der Schutz versagt
 
-Dieses Leitbild ist in der Praxis oft hart umkämpft. Ein Cookie-Banner, das Vorauswahlen für Werbe-Cookies trifft, oder bei dem das Feld „Alles akzeptieren“ prominent farblich hervorgehoben und leichter zu klicken ist als „Alles ablehnen“, steht im Konflikt mit den Prinzipien des Privacy by Design und Privacy by Default - dennoch sind solche Banner in der Praxis weit verbreitet.
+Trotz aller Maßnahmen kommt es zu Verletzungen des Schutzes personenbezogener Daten — Ransomware, Fehlversand, ein verlorener Laptop. Die DSGVO reagiert mit einem **zweistufigen Meldesystem**, dessen Stufen sich in der Risikoschwelle unterscheiden.
 
-### Dokumentations- und Meldepflichten
+[Art. 33 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} verpflichtet zur Meldung an die **Aufsichtsbehörde** — unverzüglich und möglichst binnen **72 Stunden** nach Bekanntwerden. Die Meldung entfällt nur, wenn die Verletzung voraussichtlich *nicht* zu einem Risiko für die Rechte und Freiheiten führt. Die Schwelle ist also niedrig: Im Zweifel wird gemeldet.
 
-Neben der technischen Härtung der Systeme überwacht die DSGVO das Gebaren der Verantwortlichen durch stringente Dokumentations- und Meldepflichten:
-
-1. **Verzeichnis von Verarbeitungstätigkeiten (VvT):** Das operationelle Herzstück der Compliance. [Art. 30 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679) verlangt die lückenlose Dokumentation aller Datenverarbeitungsprozesse in ihrer Organisation. Dieses Verzeichnis dient als Nachweis gegenüber den Aufsichtsbehörden und den Betroffenen, dass die Verarbeitung rechtmäßig erfolgt. Denken Sie zurück an die Ausführungen zu den Grundprinzipien der DSGVO: Sie sind als Verantwortlicher verpflichtet, die Rechtmäßigkeit der Verarbeitung nachzuweisen. Das VvT ist hierfür das zentrale Instrument.
-2. **Datenschutzfolgenabschätzung (DSFA):** Ist bei einer Datenverarbeitung ein hohes Risiko für die Betroffenen zu erwarten – prominentes Beispiel ist der Einsatz von KI zur Erstellung von Scorings –, muss vorab eine strukturierte Risikobewertung durchgeführt werden ([Art. 35 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679)).
-3. **Meldepflicht bei Datenpannen:** Kommt es trotz aller Maßnahmen zu einer Verletzung des Schutzes personenbezogener Daten (Security Breach, verlorener Firmenlaptop), muss dies der Aufsichtsbehörde unverzüglich, möglichst binnen 72 Stunden, gemeldet werden ([Art. 33 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679)), es sei denn, ein Risiko für die Rechte und Freiheiten natürlicher Personen ist unwahrscheinlich.
+[Art. 34 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} verlangt zusätzlich die Benachrichtigung der **betroffenen Personen** — aber erst bei einem voraussichtlich **hohen Risiko**. Nicht jede Panne muss den Betroffenen mitgeteilt werden, wohl aber jede gravierende. Praktisch bedeutsam ist die Ausnahme in Abs. 3 lit. a: Die Benachrichtigung kann unterbleiben, wenn die Daten durch geeignete Maßnahmen — typischerweise Verschlüsselung — für Unbefugte unzugänglich sind. Das ist ein handfester wirtschaftlicher Anreiz für gute TOMs: Wer verschlüsselt, muss im Ernstfall nicht Hunderttausende Kunden anschreiben.
 
 ::: {.drag-exercise}
-Unternehmen müssen ihre Systeme nach dem Stand der *Technik* absichern. Bei riskanten Verarbeitungen ist vorab zwingend eine *Datenschutzfolgenabschätzung* durchzuführen. Kommt es zu einem Hack, muss der Vorfall binnen *72* Stunden an die Behörde gemeldet werden.
+Systeme sind nach dem Stand der *Technik* abzusichern. Vor einer Verarbeitung mit voraussichtlich hohem Risiko ist eine *Datenschutz-Folgenabschätzung* durchzuführen. Kommt es dennoch zu einer Panne, ist sie der Aufsichtsbehörde binnen *72* Stunden zu melden; die betroffenen Personen sind nur bei einem *hohen* Risiko zusätzlich zu benachrichtigen.
 :::
 
-# Durchsetzung, Kontrolle und Haftung
+## Der Datenschutzbeauftragte
 
-Um der DSGVO Wirkmacht zu verleihen, etabliert das Gesetz ein mehrstufiges und ineinandergreifendes Kontrollsystem aus interner Beaufsichtigung, umfassenden Ermächtigungen für Behördeninterventionen und direkter zivilrechtlicher Inanspruchnahme.
+An der Schnittstelle zwischen interner Organisation und externer Kontrolle steht ein Organ der **regulierten Selbstkontrolle**: der Datenschutzbeauftragte (DSB).
 
-An vorderster Front agiert das Organ der sogenannten regulierten Selbstkontrolle: Der Datenschutzbeauftragte (DSB). 
-
-Gemäß [Art. 37 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679) ist dessen Benennung obligatorisch, wenn die Kerntätigkeit in der Verarbeitung besonders sensibler Daten oder der umfangreichen systematischen Überwachung besteht sowie generell für alle öffentlichen Stellen. In Deutschland verschärft [§ 38 BDSG](https://www.gesetze-im-internet.de/bdsg_2018/__38.html) die Pflicht massiv: Hier ist ein DSB bereits dann zu bestellen, wenn in der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung von Daten beschäftigt sind.
-
-Der DSB agiert organisationsrechtlich in einer bemerkenswerten Sonderrolle: Er ist fachlich weisungsfrei, berichtet unmittelbar an die höchste Managementebene und genießt gesetzlichen Kündigungsschutz. Seine primäre Aufgabe ist die Überwachung und strukturierte Beratung der Geschäftsführung. Allerdings ist er nicht originär weisungsbefugt. Die rechtliche Verantwortung für die Einhaltung der DSGVO verbleibt bei den operativ tätigen Organen des Unternehmens. 
-
-Prüfen Sie anhand des folgenden interaktiven Schemas, ob für ein konkretes Unternehmen eine juristische Pflicht zur Benennung eines DSB besteht:
+Nach [Art. 37 Abs. 1 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} ist seine Benennung verpflichtend für alle Behörden und öffentlichen Stellen sowie dann, wenn die Kerntätigkeit in einer umfangreichen regelmäßigen und systematischen Überwachung von Betroffenen oder in der umfangreichen Verarbeitung besonderer Datenkategorien oder von Daten über strafrechtliche Verurteilungen und Straftaten (Art. 10) besteht. Deutschland hat die Öffnungsklausel genutzt und die Pflicht deutlich verschärft: Nach [§ 38 BDSG](https://www.gesetze-im-internet.de/bdsg_2018/__38.html){target="_blank"} ist ein DSB bereits zu benennen, wenn **in der Regel mindestens 20 Personen ständig** mit der automatisierten Verarbeitung personenbezogener Daten beschäftigt sind. Das trifft praktisch jedes mittelständische Unternehmen. Unabhängig von der Personenzahl besteht die Pflicht nach § 38 Abs. 1 Satz 2 BDSG, wenn Verarbeitungen einer Datenschutz-Folgenabschätzung unterliegen oder wenn personenbezogene Daten geschäftsmäßig zum Zweck der Übermittlung, der anonymisierten Übermittlung oder für Zwecke der Markt- oder Meinungsforschung verarbeitet werden.
 
 ::: {.widget}
-<iframe src="widgets/kapitel-04/widget-dsb-pflicht.html"
-        width="100%" height="400px" frameborder="0"
-        title="Prüfschema zur Benennungspflicht für Datenschutzbeauftragte">
-</iframe>
+<iframe src="widgets/kapitel-04/widget-dsb-pflicht.html" width="100%" height="450px" frameborder="0" title="Prüfschema zur Benennungspflicht für Datenschutzbeauftragte"></iframe>
 :::
+
+Seine Stellung ist bemerkenswert. Nach Art. 38 DSGVO ist er bei der Erfüllung seiner Aufgaben **fachlich weisungsfrei**, berichtet unmittelbar der höchsten Managementebene und darf wegen seiner Aufgabenerfüllung nicht abberufen oder benachteiligt werden. Seine Aufgaben nach Art. 39 sind Unterrichtung, Beratung und **Überwachung** der Einhaltung — er ist Kontrolleur, nicht Entscheider.
+
+Genau das wird regelmäßig missverstanden. Der DSB ist **nicht weisungsbefugt**; die rechtliche Verantwortung bleibt beim Verantwortlichen, also bei der Geschäftsführung. Er haftet nicht für deren Entscheidungen, und er kann sie nicht überstimmen. Aus der Überwachungsfunktion folgt zugleich die Grenze des Art. 38 Abs. 6: Andere Aufgaben darf er nur wahrnehmen, soweit daraus **kein Interessenkonflikt** entsteht. Wer selbst über Zwecke und Mittel der Verarbeitung entscheidet, kann sich nicht unabhängig kontrollieren — Geschäftsführung, IT-Leitung und Personalleitung scheiden deshalb aus.
 
 ::: {.quick-check}
-Dürfen Sie als Geschäftsführer eines Start-ups gleichzeitig als betrieblicher Datenschutzbeauftragter für Ihr eigenes Unternehmen agieren?
+Der Geschäftsführer eines Start-ups mit 25 Beschäftigten möchte die Rolle des Datenschutzbeauftragten selbst übernehmen, um Kosten zu sparen. Geht das?
 
-- Ja, sofern ich ausreichendes Fachwissen nachweisen kann und die Behörde zustimmt.
-
-- **Nein, diese Konstellation führt rechtlich zwingend zu einem Interessenkonflikt, da sich der Geschäftsführer nicht selbst unabhängig kontrollieren kann.**
-
-- Ja, Start-ups unter 20 Mitarbeitern sind von der strengen Trennung befreit.
-
+- Ja, sofern er die erforderliche Fachkunde nachweist
+- **Nein — die Doppelrolle begründet einen Interessenkonflikt nach Art. 38 Abs. 6 DSGVO, weil er die eigenen Entscheidungen kontrollieren müsste**
+- Ja, Unternehmen unter 50 Beschäftigten sind von der Trennungspflicht befreit
 :::
 
-Flankiert wird die interne Selbstkontrolle durch die externe Schlagkraft der unabhängigen Aufsichtsbehörden auf Landes- und Bundesebene. Deren Untersuchungs- und Abhilfebefugnisse sind überaus weitreichend. Die behördliche Palette reicht von drängenden Verwarnungen über bindende Anweisungen bis hin zum ultimativen Instrument: dem vollständigen Verbot einer Datenverarbeitung.
+## Durchsetzung: Aufsicht, Bußgeld, Haftung
 
-Die schärfste Waffe der Behörden sind jedoch die drakonischen Geldbußen des [Art. 83 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679). Je nach Verstoß drohen Strafen von bis zu 20 Millionen Euro oder – und das ist für Tech-Konzerne entscheidend – bis zu 4 Prozent des weltweiten Jahresumsatzes. Rekordstrafen wie gegen Meta (1,2 Milliarden Euro) oder TikTok (530 Millionen Euro) wegen rechtswidriger Datenübermittlungen nach Übersee verdeutlichen die Schlagkraft der DSGVO. Bemerkenswert ist dabei, dass Bußgelder im Unternehmensverbund konsequent auf Basis des gesamten Konzernumsatzes berechnet werden. 
+Die interne Selbstkontrolle wird von außen flankiert. Nach Art. 51 ff. DSGVO richtet jeder Mitgliedstaat **unabhängige Aufsichtsbehörden** ein — in Deutschland die Landesdatenschutzbeauftragten und der Bundesbeauftragte. Ihre Befugnisse nach Art. 58 reichen von Untersuchungsanordnungen über Verwarnungen und bindende Anweisungen bis zum vollständigen **Verbot einer Verarbeitung**, dem schärfsten Instrument überhaupt.
 
-Die Durchsetzung verlagert sich aber zunehmend auch auf die Ebene der Betroffenen. Gemäß [Art. 82 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679) können Bürger direkt gegen Unternehmen vorgehen und Schadensersatz verlangen.
+Für grenzüberschreitend tätige Unternehmen gilt der **One-Stop-Shop**: Federführend ist die Behörde am Ort der Hauptniederlassung. Das sollte Verfahren bündeln, hat in der Praxis aber zu einem Effekt geführt, der als **Forum Shopping** kritisiert wird. Weil zahlreiche große Technologiekonzerne ihren europäischen Sitz in Irland haben, fiel der dortigen Data Protection Commission eine Schlüsselrolle zu — bei einer lange Zeit als zurückhaltend empfundenen Durchsetzungspraxis. Die Verordnung hat dafür ein Korrektiv: Nach Art. 65 kann der Europäische Datenschutzausschuss eine **verbindliche Entscheidung** treffen und die federführende Behörde zum Handeln verpflichten. Genau so kam das bislang höchste Bußgeld zustande — 1,2 Milliarden Euro gegen Meta wegen jahrelanger US-Datentransfers, von der DPC am 12.05.2023 erst nach einer Bindungsentscheidung des Ausschusses verhängt.
 
-Voraussetzung hierfür sind ein kausaler Verstoß (beispielsweise lückenhafte Datensicherheit) und ein konkreter materieller oder immaterieller Schaden. Der Bundesgerichtshof (BGH) sowie der Europäische Gerichtshof (EuGH) haben inzwischen mehrfach entschieden, dass ein Schaden nicht zwingend eine physische oder finanzielle Komponente erfordert.
+Die **Geldbußen** des [Art. 83 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} folgen zwei Stufen. Verstöße gegen formell-organisatorische Pflichten — etwa die Art. 25 bis 39, also Privacy by Design, VvT, TOMs, DSFA und DSB — werden mit bis zu **10 Millionen Euro oder 2 Prozent** des weltweiten Jahresumsatzes geahndet (Abs. 4). Verstöße gegen die materiellen Grundpflichten — Grundsätze (Art. 5), Rechtsgrundlagen (Art. 6, 7, 9), Betroffenenrechte (Art. 12–22) und Drittlandtransfer (Art. 44–49) — mit bis zu **20 Millionen Euro oder 4 Prozent** (Abs. 5). Maßgeblich ist jeweils der **höhere** Betrag.
 
-::: {.details}
-#### Reicht "Sorge" als immaterieller Schaden?
-Nach aktueller EuGH-Judikatur kann bereits der bloße, bewiesene Kontrollverlust über hochsensible persönliche Daten (z. B. das ungewollte Bekanntwerden von Gesundheitsdaten) einen ersatzfähigen immateriellen Schaden begründen. Eine bloße abstrakte "Sorge" ohne nachweisbaren tatsächlichen Eingriff genügt demgegenüber zumeist nicht. Eine "Erheblichkeitsschwelle" gibt es bei der DSGVO jedoch laut EuGH nicht.
-:::
+Drei Präzisierungen der Rechtsprechung sind wichtig. Erstens setzt ein Bußgeld **Verschulden** voraus; die Behörde muss zumindest Fahrlässigkeit nachweisen (EuGH, Urt. v. 05.12.2023, Rs. C-807/21 — *Deutsche Wohnen*). Zweitens ist Bemessungsgrundlage der **Konzernumsatz**, nicht nur der Umsatz der bebußten Gesellschaft (EuGH, Urt. v. 13.02.2025, Rs. C-383/23). Drittens gilt für deutsche Behörden eine Besonderheit: Art. 83 Abs. 7 DSGVO überlässt es den Mitgliedstaaten, ob gegen Behörden Geldbußen verhängt werden. Deutschland hat davon Gebrauch gemacht — nach [§ 43 Abs. 3 BDSG](https://www.gesetze-im-internet.de/bdsg_2018/__43.html){target="_blank"} werden gegen Behörden und sonstige öffentliche Stellen **keine Geldbußen** verhängt. Aufsichtsrechtlich bleiben ihnen gegenüber die übrigen Befugnisse des Art. 58, insbesondere Verwarnung und Verarbeitungsverbot.
 
-Wie die unterschiedlichen Haftungsinstrumente der DSGVO im schlimmsten Fall kumulieren können, veranschaulicht der folgende Fall aus der betrieblichen Realität.
+<!-- ergänzt (nicht im Wiki): § 30 Abs. 5, Art. 32, 33, 34, 37–39 DSGVO sowie § 38, § 42, § 43 BDSG — für diese Normen existiert kein Wiki-Normknoten; die Aussagen stützen sich unmittelbar auf den Normtext. -->
+
+Daneben — nicht statt dessen — steht der zivilrechtliche Anspruch aus [Art. 82 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}. Er hat reine Ausgleichs-, keine Straffunktion und setzt drei Dinge kumulativ voraus: einen Verstoß, einen **tatsächlich erlittenen** Schaden und Kausalität. Ein bloßer Normverstoß genügt also nicht (EuGH, Urt. v. 04.05.2023, Rs. C-300/21 — *Österreichische Post*). Umgekehrt gibt es aber auch **keine Erheblichkeitsschwelle**: Auch geringfügige immaterielle Schäden sind ersatzfähig, und bereits der **Kontrollverlust** über die eigenen Daten kann einen solchen Schaden darstellen. Der BGH hat das im Facebook-Scraping-Komplex konkretisiert und den Schaden für einen kurzzeitigen Kontrollverlust beispielhaft auf rund 100 Euro beziffert (Urt. v. 18.11.2024, Az. VI ZR 10/24). Nach Abs. 3 kann sich der Verantwortliche entlasten, wenn er nachweist, in keinerlei Hinsicht verantwortlich zu sein — was bei nachweislich angemessenen TOMs und sorgfältiger Dienstleisterauswahl gelingen kann. Nach Abs. 4 haften mehrere Beteiligte **gesamtschuldnerisch**: Die betroffene Person kann sich aussuchen, wen sie in Anspruch nimmt.
+
+Schließlich kennt das Recht **strafrechtliche** Sanktionen. § 42 BDSG stellt es unter Strafe, wissentlich nicht allgemein zugängliche personenbezogene Daten einer großen Zahl von Personen unberechtigt einem Dritten zu übermitteln oder auf andere Weise zugänglich zu machen und dabei gewerbsmäßig zu handeln (Abs. 1), sowie solche Daten gegen Entgelt oder in Bereicherungs- beziehungsweise Schädigungsabsicht unbefugt zu verarbeiten oder durch unrichtige Angaben zu erschleichen (Abs. 2). Flankierend schützen §§ 201, 201a StGB die Vertraulichkeit des Wortes und den höchstpersönlichen Lebensbereich bei Bildaufnahmen; § 203 StGB sanktioniert die Verletzung von Privatgeheimnissen durch Berufsgeheimnisträger.
 
 ::: {.case-study}
 #### Fall: Das unverschlüsselte Krankenhausnetzwerk
-Das renommierte Krankenhaus K speichert digitale Patientenakten auf einem unverschlüsselten, firmenintern frei zugänglichen Netzwerklaufwerk. Ein Praktikant kopiert die höchst privaten Daten aus bloßer Neugierde auf einen USB-Stick. Den Stick verliert er noch am selben Abend im Regionalexpress. Nach internen Beratungen meldet die Klinikleitung den Vorfall nach 5 Tagen an die zuständige Datenschutzbehörde. 
+Das Krankenhaus K speichert digitale Patientenakten auf einem unverschlüsselten, hausintern frei zugänglichen Netzlaufwerk. Ein Praktikant kopiert die Daten aus Neugier auf einen USB-Stick und verliert ihn am selben Abend im Regionalexpress. Nach internen Beratungen meldet die Klinikleitung den Vorfall erst nach fünf Tagen an die Aufsichtsbehörde. Die Patienten werden nicht informiert. Welche Verstöße liegen vor, und welche Folgen drohen?
 
 ::: {.solution}
-**Lösung:** Hier kumulieren die juristischen Katastrophen. 
-Erstens hat K eklatant gegen die Pflichten zu angemessenen Sicherheitsmaßnahmen (Verschlüsselung, strikte Zugriffskontrolle, Verschwiegenheit) aus Art. 32 DSGVO verstoßen (*TOMs*).
-Zweitens erfolgte die Meldung des Breaches nach Art. 33 DSGVO viel zu spät. Sie hätte unverzüglich, möglichst aber binnen 72 Stunden, erfolgen müssen, da durch den Verlust von Gesundheitsdaten offensichtlich ein hohes Risiko für die Betroffenen entstanden ist.
-Drittens droht nun von zwei Seiten Gefahr: Die Aufsichtsbehörde dürfte aufgrund des fahrlässigen und strukturellen Versagens im Umgang mit Gesundheitsdaten ein sehr hohes Bußgeld gegen K verhängen. Gleichzeitig können die betroffenen Patienten nach Art. 82 DSGVO Schadensersatz wegen des schwerwiegenden Kontrollverlusts über ihre Gesundheitsdaten geltend machen.
+**Lösung:** Hier kumulieren vier Ebenen.
+
+**1. Art. 32 — Sicherheit der Verarbeitung.** Gesundheitsdaten sind besondere Kategorien nach Art. 9; das Risiko ist entsprechend hoch, und damit auch das geschuldete Schutzniveau. Ein unverschlüsseltes, hausintern frei zugängliches Laufwerk verfehlt den Stand der Technik offensichtlich — es fehlt sowohl an einer technischen Maßnahme (Verschlüsselung) als auch an einer organisatorischen (Berechtigungskonzept, das einem Praktikanten den Vollzugriff verwehrt).
+
+**2. Art. 33 — Meldung an die Aufsichtsbehörde.** Die Meldung nach fünf Tagen ist verspätet. Geschuldet war sie unverzüglich, möglichst binnen 72 Stunden; ein Ausnahmefall liegt fern, weil der Verlust von Gesundheitsdaten ersichtlich ein Risiko begründet.
+
+**3. Art. 34 — Benachrichtigung der Betroffenen.** Sie ist hier zusätzlich geschuldet, weil ein *hohes* Risiko vorliegt. Die Ausnahme des Abs. 3 lit. a greift gerade nicht: Die Daten waren unverschlüsselt. Hätte K verschlüsselt, wäre die Benachrichtigung entbehrlich gewesen — ein anschauliches Beispiel dafür, wie TOMs und Meldepflichten zusammenhängen.
+
+**4. Sanktionen von drei Seiten.** Die Aufsichtsbehörde kann nach Art. 83 Abs. 4 ein Bußgeld bis zu 10 Millionen Euro oder 2 Prozent des weltweiten Jahresumsatzes verhängen (bei einem öffentlich-rechtlichen Träger ist zuvor zu prüfen, ob § 43 Abs. 3 BDSG oder Landesrecht ein Bußgeld ausschließt) — Verschulden liegt angesichts des strukturellen Versagens jedenfalls als Fahrlässigkeit vor. Die Patienten können nach Art. 82 Schadensersatz wegen des Kontrollverlusts über ihre Gesundheitsdaten verlangen, ohne dass es auf eine Erheblichkeitsschwelle ankäme; eine Exkulpation nach Abs. 3 scheidet aus, weil K die Lücke selbst zu verantworten hat. Patientendaten unterliegen zwar der ärztlichen Schweigepflicht; § 203 StGB setzt aber Vorsatz voraus (§ 15 StGB) und ist für die Klinikleitung bei bloßem Organisationsversagen nicht einschlägig.
+
+**Was K hätte tun müssen:** Verschlüsselung des Laufwerks, rollenbasiertes Berechtigungskonzept, Sperrung von USB-Schnittstellen, dokumentierter Meldeprozess mit klarer Eskalationsstufe — und eine DSFA bereits vor Inbetriebnahme, weil die umfangreiche Verarbeitung von Gesundheitsdaten ein Regelbeispiel des Art. 35 Abs. 3 lit. b ist.
 :::
 :::
 
-Das Datenschutzrecht mag an vielen Stellen bürokratisch wirken. Wer es aber ignoriert, gefährdet nicht selten die betriebliche Existenz. Die Investition in saubere Architektur und Compliance ist letztlich nichts anderes als präventives Risikomanagement.
+## Die Einzelfrage der Videoüberwachung
 
-::: {.drag-exercise}
-Zur internen Überwachung ist häufig ein unabhängiger *Datenschutzbeauftragter* zu bestellen. Auf Behördenebene sanktioniert die DSGVO Versäumnisse mit immensen *Geldbußen*. Zusätzlich können betroffene Personen bei nachweisbarem Kontrollverlust direkt auf *Schadensersatz* klagen.
+Ein Konfliktfall, der Ihnen überall begegnet und in dem sich fast alles aus diesen vier Einheiten bündelt, ist die **Videoüberwachung**. Bildaufnahmen identifizierbarer Personen sind personenbezogene Daten; die Überwachung braucht also eine Rechtsgrundlage.
+
+Lange galt § 4 BDSG als die einschlägige Norm. Das Bundesverwaltungsgericht hat jedoch entschieden, dass sie auf **private** Betreiber nicht anwendbar ist: Die Öffnungsklausel des Art. 6 Abs. 2 DSGVO erfasst nur Verarbeitungen zur Erfüllung einer rechtlichen Verpflichtung oder im öffentlichen Interesse nach Art. 6 Abs. 1 lit. c und e, nicht die private Videoüberwachung (BVerwG, Urt. v. 27.03.2019, Az. 6 C 2.18). Für private Betreiber gilt damit unmittelbar die DSGVO — und das heißt in aller Regel: **berechtigtes Interesse** nach Art. 6 Abs. 1 lit. f, mit der Ihnen aus Kapitel 2 vertrauten dreistufigen Prüfung. Ein berechtigtes Interesse (Schutz vor Diebstahl, Vandalismus) muss vorliegen, die Überwachung muss dafür erforderlich sein, und die Grundrechte der Gefilmten dürfen nicht überwiegen. Daraus folgt praktisch: Die flächendeckende Dauerüberwachung eines Verkaufsraums ist regelmäßig unverhältnismäßig, die zweckgebundene Überwachung des Kassenbereichs regelmäßig zulässig.
+
+<!-- ergänzt (nicht im Wiki): BVerwG, Urt. v. 27.03.2019, Az. 6 C 2.18 — kein Wiki-Knoten; Fundstelle vor dem Semester gegenzuprüfen. -->
+
+Zwei flankierende Pflichten entscheiden in der Praxis oft über die Rechtmäßigkeit. Erstens die **Hinweispflicht**: Über die Überwachung ist nach Art. 13 DSGVO zu informieren, üblicherweise zweistufig — ein gut sichtbares Piktogramm mit den Kerninformationen bereits *vor* dem überwachten Bereich, die vollständigen Angaben auf einer zweiten Stufe. Zweitens das Gebot **kurzer Speicherfristen**: Als Faustregel der Aufsichtspraxis sind Aufzeichnungen binnen 48 bis 72 Stunden zu löschen; längere Speicherung braucht einen konkreten Anlass. Und wo systematisch und umfangreich öffentlich zugängliche Bereiche überwacht werden, greift zusätzlich das Regelbeispiel des Art. 35 Abs. 3 lit. c — es ist eine DSFA durchzuführen.
+
+::: {.quick-check}
+Worauf stützt ein privater Einzelhändler die Kameraüberwachung seines Verkaufsraums?
+
+- Auf § 4 BDSG als vorrangige Spezialnorm für Videoüberwachung
+- **Auf das berechtigte Interesse nach Art. 6 Abs. 1 lit. f DSGVO, nach Abwägung mit den Persönlichkeitsrechten der Gefilmten**
+- Auf die Einwilligung jeder einzelnen Kundin nach Art. 6 Abs. 1 lit. a
 :::
+
+Damit schließt sich der Kreis dieser vier Einheiten. Wir sind vom Schutzgut der informationellen Selbstbestimmung über den Anwendungsbereich und die Rechtsgrundlagen zu den Rechten der Betroffenen und schließlich zu den Pflichten und Sanktionen des Verantwortlichen gelangt. Was als Wert begann — die Entscheidung darüber, wer was über mich weiß —, endet als ein System aus Dokumentationspflichten, Prüfschemata und Bußgeldrahmen. Diese Übersetzung ist nicht bruchlos, und genau an ihren Brüchen lohnt die ethische Rückfrage: Wo leistet das Recht, was die Ethik fordert, und wo bleibt es dahinter zurück? Das ist die Frage, mit der wir in die Abschlusssitzung gehen.
+
+## Quellen
+
+### Normen & Standards
+
+- Verordnung (EU) 2016/679 (DSGVO), insb. Art. 24, 25, 30, 32–39, 51 ff., 58, 65, 82, 83. <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679>
+- Bundesdatenschutzgesetz (BDSG), §§ 4, 38, 42, 43. <https://www.gesetze-im-internet.de/bdsg_2018/>
+- Strafgesetzbuch, §§ 201, 201a, 203. <https://www.gesetze-im-internet.de/stgb/>
+- Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder, Standard-Datenschutzmodell. <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>
+- Datenschutzkonferenz, Liste der Verarbeitungstätigkeiten mit DSFA-Pflicht v. 17.10.2018.
+
+### Rechtsprechung
+
+- EuGH, Urt. v. 04.05.2023, Rs. C-300/21 (Österreichische Post) — drei Voraussetzungen, keine Erheblichkeitsschwelle
+- EuGH, Urt. v. 05.12.2023, Rs. C-807/21 (Deutsche Wohnen) — Verschuldenserfordernis bei Art. 83
+- EuGH, Urt. v. 13.02.2025, Rs. C-383/23 — Konzernumsatz als Bemessungsgrundlage
+- BVerwG, Urt. v. 27.03.2019, Az. 6 C 2.18 — § 4 BDSG nicht auf private Videoüberwachung anwendbar
+- BGH, Urt. v. 18.11.2024, Az. VI ZR 10/24 — Kontrollverlust als immaterieller Schaden (Leitentscheidungsverfahren)
+- DPC (Irland), Bescheid v. 12.05.2023 — 1,2 Mrd. Euro gegen Meta nach Bindungsentscheidung des EDSA
+- DPC (Irland), 2022 — 265 Mio. Euro gegen Meta wegen Voreinstellungen (Art. 25)

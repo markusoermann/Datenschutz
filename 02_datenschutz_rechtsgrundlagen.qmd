@@ -1,8 +1,9 @@
 ---
-title: "Datenschutzrecht"
+title: "Datenschutzrecht II"
 subtitle: "Rechtsgrundlagen der Datenverarbeitung"
 date: last-modified
 lang: de
+toc-depth: 2
 
 # Autoren-Daten
 author:
@@ -12,113 +13,212 @@ author:
     affiliation: THWS FIW
 
 # Semester-Daten
-semester: "SoSe 26"
+semester: "SoSe 27"
 course: "ELSI und Digitalisierung"
-version: "1.0"
+version: "2.0"
+faculty: "Fakultät Informatik und Wirtschaftsinformatik"
 
 # --- Ausgabe-Formate ---
-format: handout-typst
+format:
+  moodle-html: default
+  reader-typst: default
 ---
 
-## Das Prinzip: Verbot mit Erlaubnisvorbehalt
+::: {.callout-tip title="Lernziele"}
+Nach diesem Kapitel können Sie:
 
-Das Fundament des europäischen Datenschutzes basiert auf einem so simplen wie weitreichenden Prinzip: Jede Verarbeitung personenbezogener Daten ist zunächst einmal verboten. Erst wenn der Verantwortliche eine explizite gesetzliche Erlaubnis – eine sogenannte Rechtsgrundlage – vorweisen kann, wird die Datenverarbeitung zulässig. Dieses System nennen Jurist/-innen "Verbot mit Erlaubnisvorbehalt".
+- das Verbot mit Erlaubnisvorbehalt erläutern und einem Sachverhalt den einschlägigen Erlaubnistatbestand des Art. 6 Abs. 1 DSGVO zuordnen,
+- die Wirksamkeitsvoraussetzungen einer Einwilligung prüfen, einschließlich Koppelungsverbot, Widerruflichkeit und der Sonderregeln für Minderjährige,
+- die verschärften Anforderungen an besondere Kategorien personenbezogener Daten anwenden und das Regel-Ausnahme-Verhältnis des Art. 9 erklären,
+- die Rechtmäßigkeit des Einsatzes von Cookies und vergleichbaren Technologien nach § 25 TDDDG in Verbindung mit der DSGVO beurteilen und typische Gestaltungsfehler von Consent-Bannern benennen,
+- die Zulässigkeit einer Datenübermittlung in ein Drittland prüfen und die Bedeutung der Schrems-Rechtsprechung für die Praxis erklären,
+- die datenschutzrechtliche Problematik des Trainings generativer KI-Modelle argumentativ entfalten und die Streitstände zum Personenbezug in Modellen gegeneinander abwägen.
+:::
+
+Kapitel 1 endete mit einer offenen Frage. Der Grundsatz der Rechtmäßigkeit aus Art. 5 Abs. 1 lit. a DSGVO sagt, dass jede Verarbeitung eine Erlaubnis braucht — er sagt aber nicht, woraus sich diese Erlaubnis ergibt. Genau das ist der Gegenstand dieser Einheit.
+
+Wir arbeiten uns dabei vom Allgemeinen zum Konkreten vor: zuerst die Grundstruktur und der Katalog der Erlaubnistatbestände, dann die Einwilligung, die in der Praxis am meisten missverstanden wird, danach drei Konstellationen, in denen die Rechtsgrundlagenfrage besonders scharf gestellt wird — Cookies, sensible Daten und der Transfer in Drittländer. Am Ende steht die derzeit umstrittenste Anwendung überhaupt: das Training generativer KI-Modelle mit personenbezogenen Daten.
+
+## Das Verbot mit Erlaubnisvorbehalt
+
+Unsere Rechtsordnung funktioniert im Grundsatz nach dem Prinzip der allgemeinen Handlungsfreiheit: Erlaubt ist, was nicht verboten ist. Das Datenschutzrecht kehrt dieses Verhältnis um. Jede Verarbeitung personenbezogener Daten ist zunächst **verboten**; zulässig wird sie erst, wenn sich der Verantwortliche auf einen gesetzlichen Erlaubnistatbestand stützen kann. Juristen nennen diese Konstruktion ein **Verbot mit Erlaubnisvorbehalt**.
+
+Das ist kein Formalismus, sondern folgt aus dem Schutzgut. Wer über fremde Daten verfügt, verfügt über ein Stück fremder Persönlichkeit; die Beweislast dafür, dass dies in Ordnung geht, soll nicht bei der betroffenen Person liegen. Praktisch heißt das: Bevor Sie eine einzige Zeile Code schreiben, die Nutzerdaten verarbeitet, müssen Sie benennen können, worauf Sie sich stützen.
 
 ::: {.flip-card}
 #### Verbot mit Erlaubnisvorbehalt
-Grundsätzliche Unzulässigkeit jeder Datenverarbeitung, es sei denn, eine gesetzliche Rechtsgrundlage (nach Art. 6 DSGVO) erlaubt sie ausdrücklich.
+Jede Verarbeitung personenbezogener Daten ist grundsätzlich unzulässig, es sei denn, einer der abschließend aufgezählten Erlaubnistatbestände des Art. 6 Abs. 1 DSGVO — oder eine andere gesetzliche Grundlage — trägt sie.
 :::
 
-Die relevanten Erlaubnistatbestände finden sich in [Art. 6 Abs. 1 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679). Wenn nur eine der in dieser DSGVO-Vorschrift genannten Bedingungen erfüllt ist, leuchtet die datenschutzrechtliche Ampel grün. 
+Die Erlaubnistatbestände stehen in [Art. 6 Abs. 1 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}. Die Aufzählung ist **abschließend**, und es genügt, wenn *ein* Tatbestand erfüllt ist. Eine doppelte Absicherung ist weder nötig noch sinnvoll — wer sich gleichzeitig auf Einwilligung und berechtigtes Interesse beruft, schwächt beide Positionen, weil er signalisiert, der eigenen Begründung nicht zu trauen.
 
-Es empfiehlt sich ein genauer Blick auf die wichtigsten Rechtsgrundlagen der DSGVO, die in der anwaltlichen und unternehmerischen Praxis eine herausragende Rolle spielen.
+| Tatbestand | Voraussetzung | Typisches Beispiel |
+|---|---|---|
+| lit. a — Einwilligung | Wirksame Einwilligung der betroffenen Person | Newsletter-Versand |
+| lit. b — Vertrag | Verarbeitung objektiv erforderlich zur Erfüllung eines Vertrags oder für vorvertragliche Maßnahmen | Lieferadresse für die Paketzustellung |
+| lit. c — rechtliche Verpflichtung | Ein Gesetz zwingt den Verantwortlichen | Steuerliche Aufbewahrungspflichten |
+| lit. d — lebenswichtige Interessen | Gefahr für Leib oder Leben | Blutgruppe an den Notarzt |
+| lit. e — öffentliche Aufgabe | Wahrnehmung einer Aufgabe im öffentlichen Interesse | Prüfungsverwaltung der Hochschule |
+| lit. f — berechtigtes Interesse | Berechtigtes Interesse, Erforderlichkeit, Abwägung zugunsten des Verantwortlichen | Missbrauchserkennung im Online-Shop |
 
-::: {.details}
-#### Die zentralen Erlaubnistatbestände im Überblick
-- **Einwilligung (lit. a):** Die betroffene Person hat den Anforderungen entsprechend erklärt, mit der Verarbeitung einverstanden zu sein.
-- **Vertragserfüllung (lit. b):** Die Verarbeitung ist objektiv notwendig, um einen Vertrag zu erfüllen. *Beispiel: Amazon muss Ihre Adresse verarbeiten, um das Paket zu liefern; die Personalabteilung nutzt Ihre Kontodaten für die Gehaltszahlung.*
-- **Rechtliche Verpflichtung (lit. c):** Der Verarbeiter muss ein Gesetz befolgen (z. B. steuerrechtliche Aufbewahrungspflichten).
-- **Schutz lebenswichtiger Interessen (lit. d):** Wenn es sprichwörtlich um Leben und Tod geht (z. B. Übermittlung von Blutgruppendaten an den Notarzt nach einem Unfall).
-- **Aufgabenerfüllung im öffentlichen Interesse (lit. e):** Besonders wichtig für Behörden und staatliche Hochschulen. *Beispiel: Die Nutzung eines Videokonferenzsystems für die Hochschullehre.*
-- **Berechtigtes Interesse (lit. f):** Die Verarbeitung ist zur Wahrung legitimer Interessen eines Unternehmens erforderlich und die Interessen der Betroffenen überwiegen nicht. *Achtung: Auf diese Rechtsgrundlage dürfen sich Behörden in Erfüllung ihrer öffentlichen Aufgaben nicht stützen.*
-:::
+Zwei Hinweise, die in Klausuren und Fällen regelmäßig den Unterschied machen. Erstens ist **lit. b eng zu lesen**: Erforderlich ist nur, was die Vertragserfüllung objektiv voraussetzt. Die Lieferadresse ist erforderlich, die Auswertung des Kaufverhaltens für Werbezwecke nicht — auch wenn sie in den AGB steht. Zweitens dürfen **Behörden sich in Erfüllung ihrer Aufgaben nicht auf lit. f stützen** (Art. 6 Abs. 1 UAbs. 2 DSGVO). Für die THWS als staatliche Hochschule ist damit lit. e der Normalfall, nicht lit. f.
 
-In der Fallbearbeitung prüfen Sie stets, welche dieser Grundlagen einschlägig ist. Eine doppelte Absicherung ist dabei weder nötig noch sinnvoll: Eine einzige belastbare Rechtsgrundlage genügt vollauf.
+Der praktisch wichtigste und zugleich umstrittenste Tatbestand ist **lit. f**, das berechtigte Interesse. Seine Prüfung verläuft dreistufig: Liegt ein berechtigtes Interesse vor? Ist die Verarbeitung dafür erforderlich, gibt es also kein milderes gleich wirksames Mittel? Und überwiegen die Interessen oder Grundrechte der betroffenen Person? Die dritte Stufe ist eine echte Abwägung — sie lässt sich nicht durch Behauptung ersetzen, und sie ist der Grund, warum lit. f sowohl die flexibelste als auch die angreifbarste Rechtsgrundlage ist.
 
-::: {.drag-exercise}
-Das Datenschutzrecht folgt dem Grundsatz des Verbots mit *Erlaubnisvorbehalt*. Die Verarbeitung ist nur legal, wenn mindestens *eine* Bedingung aus Art. 6 DSGVO erfüllt ist. Verträge erfordern oft eine Verarbeitung zur *Vertragserfüllung*, während Unternehmen sich auf ihr *berechtigtes Interesse* stützen können, sofern die Rechte der Betroffenen nicht überwiegen.
-:::
+## Die Einwilligung und ihre Grenzen
 
-## Die Einwilligung in der Praxis
+Die Praxis behandelt die Einwilligung gern als Generalschlüssel: Wenn nur irgendwo ein Häkchen gesetzt wurde, sei das Datenschutzproblem erledigt. Das Gegenteil ist richtig. Die Einwilligung ist die **fragilste** aller Rechtsgrundlagen, weil sie an strenge Wirksamkeitsvoraussetzungen geknüpft ist und jederzeit entfallen kann.
 
-Die Praxis neigt dazu, die Einwilligung als datenschutzrechtlichen "Freibrief" zu missverstehen. Dabei ist die Einwilligung – verankert in Art. 4 Nr. 11 und [Art. 7 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679) – an strenge Wirksamkeitsvoraussetzungen geknüpft. Wer versucht, Datenschutzprobleme durch pauschales Abnicken zu "heilen", begibt sich auf juristisches Glatteis.
+Was eine Einwilligung ist, definiert Art. 4 Nr. 11 DSGVO: jede freiwillig für den bestimmten Fall, in informierter Weise und unmissverständlich abgegebene Willensbekundung in Form einer Erklärung oder einer sonstigen eindeutigen bestätigenden Handlung. Unter welchen Bedingungen sie wirksam ist und bleibt, regelt [Art. 7 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}.
 
 ::: {.flip-card}
-#### Einwilligung (Consent)
-Jede freiwillig für den bestimmten Fall, in informierter Weise und unmissverständlich abgegebene Willensbekundung in Form einer Erklärung oder einer sonstigen eindeutigen bestätigenden Handlung.
+#### Einwilligung (Art. 4 Nr. 11 DSGVO)
+Freiwillig, für den bestimmten Fall, in informierter Weise und unmissverständlich abgegebene Willensbekundung — in Form einer Erklärung oder einer sonstigen eindeutigen bestätigenden Handlung.
 :::
 
-Ein zentraler Pfeiler für eine wirksame Einwilligung ist die Freiwilligkeit. Die betroffene Person muss eine echte, unbeeinflusste Wahl haben. Ist diese Wahl aufgrund eines Machtgefälles eingeschränkt, wie es zum Beispiel im Arbeitsverhältnis zwischen Arbeitgeber und beschäftigter Person anzutreffen ist, gelten extrem strenge Maßstäbe (§ 26 Abs. 2 BDSG). Auch die Koppelung der Einwilligung an den Abschluss eines Vertrags unterminiert die Freiwilligkeit, wenn diese Daten für die Erfüllung des Vertrags gar nicht zwingend notwendig wären (vgl. Art. 7 Abs. 4 DSGVO) - hier ist allerdings vieles strittig.
+**Freiwilligkeit** ist der tragende Pfeiler. Sie setzt eine echte Wahl voraus. Wo ein strukturelles Machtgefälle besteht — am deutlichsten im Beschäftigungsverhältnis —, gelten strenge Maßstäbe, weil die Sorge vor Nachteilen die Entscheidung verzerrt. Art. 7 Abs. 4 DSGVO adressiert außerdem die **Koppelung**: Bei der Beurteilung der Freiwilligkeit ist in größtmöglichem Umfang zu berücksichtigen, ob die Erfüllung eines Vertrags von einer Einwilligung abhängig gemacht wird, die für diesen Vertrag gar nicht erforderlich ist. Der Wortlaut formuliert damit kein absolutes Verbot, sondern ein starkes Abwägungsgebot — die geläufige Rede vom „Koppelungsverbot" ist Ergebnis der Aufsichtspraxis, nicht des Normtexts. In der Sache greift sie gleichwohl: Das OLG München hat entschieden, dass die Koppelung eines Kundenkontos an die Newsletter-Einwilligung gegen Art. 7 Abs. 4 DSGVO verstößt, wenn die Verweigerung keine gleichwertige Alternative lässt (OLG München, Urt. v. 23.04.2026, Az. 29 U 599/24 e).
 
-Darüber hinaus erfordert eine Einwilligung zwingend eine aktive Handlung (Opt-In). Bloßes Stillschweigen, Untätigkeit oder gar vorausgefüllte Kästchen am Ende eines Webseiten-Formulars (Opt-Out) genügen niemals den Anforderungen der DSGVO. Das Einholen einer Zustimmung zur Nutzung von Analysetools wie Google Analytics verlangt dieses aktive Opt-In, lange bevor der erste Datenfluss zum fremden Server in Bewegung gesetzt wird.
+**Unmissverständlichkeit** verlangt eine aktive Handlung — ein Opt-in. Stillschweigen, Untätigkeit oder ein vorangekreuztes Kästchen genügen nicht. Das hat der Europäische Gerichtshof im Verfahren *Planet49* ausdrücklich entschieden (EuGH, Urt. v. 01.10.2019, Rs. C-673/17; nachfolgend BGH, Urt. v. 28.05.2020, Az. I ZR 7/16).
 
-Zusätzlich müssen Informiertheit und Bestimmtheit gewahrt bleiben. Betroffene müssen vor der Datenerhebung in einfacher, präziser Sprache verstehen können, wer verarbeitet, was verarbeitet wird und vor allem wozu. Schließlich ist die Widerruflichkeit integraler Bestandteil des Konzepts: Jede rechtswirksame Einwilligung muss von der betroffenen Person jederzeit und so einfach wie die Abgabe widerrufen werden können. Dieser Widerruf wirkt jedoch nur für die Zukunft (ex nunc) und infiziert die bisherige Datenverarbeitung nicht nachträglich mit der Rechtswidrigkeit.
+**Informiertheit und Bestimmtheit** verlangen, dass die betroffene Person vor der Entscheidung weiß, wer was zu welchem Zweck verarbeitet. Pauschalität schadet: Das VG Berlin hat eine Einwilligung zur Datenweitergabe für unwirksam gehalten, weil den Betroffenen nur Empfänger*kategorien* statt der konkreten Empfänger genannt wurden (VG Berlin, Urt. v. 28.05.2026, Az. 42 K 98/26).
+
+**Widerruflichkeit** nach Art. 7 Abs. 3 DSGVO schließt den Kreis: Die Einwilligung kann jederzeit widerrufen werden, der Widerruf wirkt nur für die Zukunft (*ex nunc*) — und er muss **so einfach sein wie die Erteilung**. An dieser Symmetrieforderung scheitern die meisten Cookie-Banner, wie wir gleich sehen werden. Schließlich trägt der Verantwortliche nach Art. 7 Abs. 1 die **Nachweislast**: Er muss belegen können, dass, wann und wofür eingewilligt wurde.
+
+Eine Sonderregel gilt für Kinder. Bei Diensten der Informationsgesellschaft, die direkt einem Kind angeboten werden, ist dessen Einwilligung nach Art. 8 Abs. 1 DSGVO erst ab dem vollendeten **16. Lebensjahr** wirksam; darunter bedarf es der Zustimmung der Sorgeberechtigten. Die Mitgliedstaaten dürfen diese Schwelle auf bis zu 13 Jahre absenken — Deutschland hat davon keinen Gebrauch gemacht. Für jede App mit minderjähriger Zielgruppe ist das eine harte Konstruktionsvorgabe.
+
+<!-- ergänzt (nicht im Wiki): Art. 8 DSGVO (Einwilligung Minderjähriger) — kein Normknoten im Wiki vorhanden; Aussage unmittelbar aus dem Normtext. -->
 
 ::: {.quick-check}
-Welches Verhalten bei einem Cookie-Banner auf einer Website ist datenschutzrechtlich unzulässig?
+Ein Online-Shop lässt sich beim Anlegen eines Kundenkontos per vorangekreuztem Kästchen die Einwilligung in Werbe-E-Mails erteilen. Was ist der entscheidende Mangel?
 
-- Ein Banner mit einem Button für "Alles akzeptieren" und einem Button für "Alles ablehnen".
-
-- **Ein Banner, das ein vorausgefülltes Kästchen zur Zustimmung enthält oder nur einen "Alles akzeptieren"-Button anbietet, ohne eine einfache Ablehnung auf gleicher Ebene zu ermöglichen.**
-
-- Ein Banner, das den Nutzer detailliert informiert und ihn aktiv seine Präferenzen auswählen lässt (Opt-In).
-
+- Die Einwilligung ist unwirksam, weil sie nicht schriftlich erteilt wurde
+- **Die Einwilligung ist unwirksam, weil das vorangekreuzte Kästchen keine eindeutige bestätigende Handlung ist**
+- Die Einwilligung ist wirksam, solange der Shop den Widerruf ermöglicht
 :::
 
-## Höchste Warnstufe: Besonders sensible Daten
+## Cookies und der Zugriff auf das Endgerät
 
-Bestimmte Informationen im Leben eines Menschen sind von Natur aus derart sensibel, dass die herkömmlichen Rechtsgrundlagen des Art. 6 DSGVO schlicht nicht ausreichen, um sie angemessen zu schützen. [Art. 9 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679) spannt daher einen vollkommen anderen, deutlich rigideren Schutzschild auf.
+Cookie-Banner sind die sichtbarste Begegnung mit dem Datenschutzrecht überhaupt — und zugleich die Stelle, an der die meisten Fehler gemacht werden. Der Grund ist ein dogmatischer: Hier gelten **zwei Regime nebeneinander**, und wer nur eines prüft, liegt falsch.
 
-Das Konzept unterscheidet scharf zwischen "gewöhnlichen" personenbezogenen Daten und solchen besonderer Kategorien. Die Norm statuiert für die Verarbeitung dieser sensiblen Fragmente in Absatz 1 erst einmal ein rigoroses und prinzipielles Verbot. 
+Der Zugriff auf das Endgerät richtet sich nach [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html){target="_blank"}, der Art. 5 Abs. 3 der ePrivacy-Richtlinie umsetzt. Das Schutzgut ist hier nicht der Personenbezug, sondern die **Integrität und Vertraulichkeit der Endeinrichtung als solche**. § 25 Abs. 1 TDDDG greift deshalb unabhängig davon, ob die gespeicherte oder ausgelesene Information personenbezogen ist: Ein rein technischer Geräte-Identifier fällt darunter, auch wenn er niemanden identifiziert. Die Norm ist außerdem technologieneutral — erfasst sind nicht nur Cookies, sondern ebenso Local Storage, Device Fingerprinting und das Auslesen von Kennungen durch App-SDKs.
 
-::: {.details}
-#### Besondere Kategorien personenbezogener Daten (Art. 9 Abs. 1 DSGVO)
-Zu diesen besonders geschützten Informationen zählen Daten, aus denen Folgendes hervorgeht:
-- Rassische und ethnische Herkunft
-- Politische Meinungen, religiöse oder weltanschauliche Überzeugungen
-- Gewerkschaftszugehörigkeit
-- Genetische Daten und biometrische Daten zur eindeutigen Identifizierung
-- Gesundheitsdaten sowie Daten zum Sexualleben oder zur sexuellen Orientierung
+Daraus folgt die **kumulative Prüfung**: Der Zugriff auf das Gerät braucht eine Einwilligung nach § 25 Abs. 1 TDDDG, die anschließende Verarbeitung der so gewonnenen Daten zusätzlich eine Rechtsgrundlage nach Art. 6 DSGVO. Ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f heilt das Fehlen der Einwilligung nach § 25 Abs. 1 nicht; umgekehrt erlaubt ein einwilligungsfreier Zugriff noch keine beliebige Weiterverarbeitung.
+
+Einwilligungsfrei ist der Zugriff nur in den beiden Fällen des § 25 Abs. 2 TDDDG: wenn er allein der Übertragung einer Nachricht dient (Nr. 1) oder wenn er **unbedingt erforderlich** ist, damit der Anbieter einen vom Nutzer **ausdrücklich gewünschten** Dienst bereitstellen kann (Nr. 2). Beide Merkmale sind eng auszulegen. Maßstab ist der vom Nutzer gewollte Dienst, nicht das Geschäftsmodell des Anbieters — Reichweitenmessung, Produktverbesserung und Werbefinanzierung fallen nicht darunter. Der Warenkorb ist unbedingt erforderlich, das Analytics-Skript nicht.
+
+Für die **Gestaltung** des Banners haben die Gerichte inzwischen ein klares Raster entwickelt, das sich unter dem Begriff des **Symmetrieprinzips** zusammenfassen lässt: Ablehnen muss genauso leicht sein wie Zustimmen — gleiche Ebene, gleiche Klickzahl, gleiche optische Prominenz. Das LG München I erklärte den Banner von Focus.de für unwirksam, weil auf der ersten Ebene gar keine Ablehnoption stand (Urt. v. 29.11.2022, Az. 33 O 14766/19). Das OLG Köln entschied, dass ein Button „Einstellungen" kein Äquivalent zu „Ablehnen" ist, und beanstandete zusätzlich die Beschriftung „Akzeptieren & Schließen", weil ein Schließen-Symbol üblicherweise gerade *keine* Zustimmung bedeutet (Urt. v. 19.01.2024, Az. 6 U 80/23). Und das OLG Frankfurt stellte klar, dass § 25 Abs. 1 TDDDG eine **Jedermann-Norm** ist: Verantwortlich ist, wer den Zugriff kausal veranlasst — auch der Drittanbieter der Tracking-Technologie, der seine Pflichten nicht vertraglich auf Lizenznehmer abwälzen kann (Urt. v. 11.12.2025, Az. 6 U 81/23).
+
+Umstritten bleibt das **Pur-Abo-Modell** („pay or consent"): Entweder man zahlt für die werbefreie Variante oder man willigt in Tracking ein. Die Datenschutzkonferenz hält das für möglich, aber nur unter Bedingungen — das Bezahlangebot muss eine gleichwertige Alternative sein und zu einem marktüblichen Entgelt angeboten werden, die Einwilligung muss alle Voraussetzungen der DSGVO erfüllen, und im Abo darf kein einwilligungsbedürftiges Tracking stattfinden. Ob für sehr große Plattformen Strengeres gilt, ist nicht abschließend geklärt.
+
+::: {.case-study}
+#### Fall: Der Banner der Campus-App
+Drei Studierende der THWS entwickeln „CampusNow", eine App mit Mensaplan, Raumbelegung und Stundenplan. Beim ersten Start erscheint ein Dialog mit zwei Schaltflächen: „Alles akzeptieren" (grün, groß, unten) und „Mehr Optionen" (grauer Text, klein, darüber). Hinter „Mehr Optionen" liegen vier Schieberegler, drei davon voreingestellt auf „an": *Funktional*, *Statistik*, *Personalisierung*, *Werbepartner*. Ohne Interaktion lädt die App nicht weiter. Das Team argumentiert, man brauche die Statistikdaten, um die App zu verbessern.
+
+::: {.solution}
+**Lösung:** Der Dialog ist in mehrfacher Hinsicht unwirksam.
+
+**Erstens** fehlt auf der ersten Ebene eine gleichwertige Ablehnoption. „Mehr Optionen" ist ebenso wenig ein Äquivalent zu „Alle ablehnen" wie der Button „Einstellungen", über den das OLG Köln entschieden hat (Urt. v. 19.01.2024, Az. 6 U 80/23); die Asymmetrie in Farbe, Größe und Klickzahl erzeugt einen systematischen Zustimmungsbias und stellt die Freiwilligkeit der Einwilligung nach Art. 4 Nr. 11 DSGVO in Frage.
+
+**Zweitens** sind die voreingestellten Schieberegler unwirksam. Eine Voreinstellung auf „an" ist keine eindeutige bestätigende Handlung — genau das hat der EuGH in *Planet49* entschieden (Urt. v. 01.10.2019, Rs. C-673/17).
+
+**Drittens** trägt das Argument der Produktverbesserung nicht. § 25 Abs. 2 Nr. 2 TDDDG verlangt, dass der Zugriff für den **ausdrücklich gewünschten Dienst** unbedingt erforderlich ist. Gewünscht sind Mensaplan und Stundenplan; diese funktionieren ohne Statistik- und Werbe-Tracking. Nur die Kategorie *Funktional* ist einwilligungsfrei zulässig.
+
+**Viertens** wäre selbst eine wirksame Einwilligung nach § 25 TDDDG nur die halbe Miete: Die anschließende Verarbeitung der Daten braucht zusätzlich eine Rechtsgrundlage nach Art. 6 DSGVO.
+
+**Richtig wäre:** erste Ebene mit „Alle akzeptieren" und „Alle ablehnen" in identischer Gestaltung, alle nicht-funktionalen Regler auf „aus", und die App muss auch nach Ablehnung voll nutzbar bleiben.
+:::
 :::
 
-Natürlich sind auch hier Ausnahmen vom Verbot der Verarbeitung vorgesehen – sie sind jedoch deutlich enger gefasst. Eine Verarbeitung ist nur ausnahmsweise dann gestattet, wenn ganz spezifische, noch strengere Erlaubnistatbestände aus Art. 9 Abs. 2 DSGVO herangezogen werden können. Dies wäre beispielsweise eine explizite, isolierte Einwilligung exakt für diese extrem sensiblen Daten oder die Erfüllung zwingender Vorschriften aus dem Arbeits- und Sozialrecht.
+## Besondere Kategorien personenbezogener Daten
 
-Wenden Sie diese Systematik praktisch an und klassifizieren Sie die typischen Datenarten in die jeweilige rechtliche Schutzkategorie:
+Manche Informationen sind so eng mit der Persönlichkeit verbunden, dass die allgemeinen Erlaubnistatbestände nicht ausreichen. [Art. 9 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} spannt für sie ein eigenes, deutlich strengeres Regime auf.
+
+Abs. 1 stellt die Verarbeitung dieser **besonderen Kategorien** zunächst unter ein grundsätzliches Verbot. Erfasst sind Daten, aus denen die rassische oder ethnische Herkunft, politische Meinungen, religiöse oder weltanschauliche Überzeugungen oder die Gewerkschaftszugehörigkeit hervorgehen, ferner genetische und biometrische Daten zur eindeutigen Identifizierung, Gesundheitsdaten sowie Daten zum Sexualleben oder zur sexuellen Orientierung.
+
+Entscheidend ist das Verhältnis zu Art. 6: Art. 9 ist **lex specialis**, verdrängt Art. 6 aber nicht, sondern tritt hinzu. Wer sensible Daten verarbeiten will, braucht **beides** — eine Rechtsgrundlage nach Art. 6 *und* einen Ausnahmetatbestand nach Art. 9 Abs. 2. Diese Ausnahmen sind eng gefasst. Praktisch wichtig sind lit. a (die **ausdrückliche** Einwilligung — ein gesteigertes Erfordernis gegenüber Art. 6 Abs. 1 lit. a) und lit. e (vom Betroffenen **offensichtlich öffentlich gemachte** Daten).
+
+Gerade lit. e wird regelmäßig überdehnt. Der EuGH hat klargestellt, dass das Öffentlichmachen einzelner sensibler Informationen keinen Freibrief für deren unbegrenzte Weiterverarbeitung zu Werbezwecken schafft (EuGH, Urt. v. 04.10.2024, Rs. C-446/21 — *Schrems/Meta*). Ebenso genügt die **mittelbare** Offenbarung: Daten, aus denen sich sensible Merkmale erst durch Rückschluss ergeben, fallen unter Art. 9 (EuGH, Rs. C-184/20 — *Vyriausioji*). Für die Praxis heißt das: Ein Datensatz, der nach Art. 9 unverdächtig aussieht, kann es durch Verknüpfung aufhören zu sein.
 
 ::: {.widget}
-<iframe src="widgets/kapitel-02/widget-daten-klassifizierung.html"
-        width="100%" height="480px" frameborder="0"
-        title="Interaktive Klassifizierung sensibler Daten">
-</iframe>
+<iframe src="widgets/kapitel-02/widget-daten-klassifizierung.html" width="100%" height="480px" frameborder="0" title="Klassifizierung sensibler Daten"></iframe>
 :::
-
-Wie sich diese Unterscheidung in der unternehmerischen Praxis äußern kann, zeigt das folgende Fallbeispiel.
 
 ::: {.case-study}
 #### Fall: Das Tattoo-Studio und der Instagram-Account
-Ein angesagtes Tattoo-Studio lässt seine Kunden vor dem Stechen des Tattoos routinemäßig ein Formular unterschreiben. Inmitten eines langen Fließtextes auf Seite zwei verbirgt sich folgende Klausel: "Wir erheben mit dieser Erklärung Gesundheitsdaten von Ihnen (z. B. zu Infektionen), um das Tattoo sicher stechen zu können. Zudem fertigen wir im Anschluss Vorher-Nachher-Fotos des Werks für unseren Instagram-Kanal an."
+Das Tattoo-Studio „Ink & Co." lässt seine Kundinnen und Kunden vor dem Stechen ein Formular unterschreiben. Auf Seite zwei, mitten in einem durchlaufenden Fließtext, steht: „Wir erheben mit dieser Erklärung Gesundheitsdaten von Ihnen (z. B. zu Infektionen, Allergien, Blutgerinnung), um das Tattoo sicher stechen zu können. Zudem fertigen wir im Anschluss Vorher-Nachher-Fotos des Werks für unseren Instagram-Kanal an."
 
 ::: {.solution}
-**Lösung:** Hier offenbaren sich erhebliche rechtliche Mängel. Eine Tätowierung direkt auf der nackten Haut sowie die medizinische Abfrage von Gesundheitszuständen fällt in den Anwedungsbereich von Art. 9 DSGVO (Gesundheitsdaten). 
+**Lösung:** Die Einwilligung ist in dieser Form unwirksam — und zwar getrennt für beide Zwecke.
 
-Die pauschale, in einem Fließtext versteckte Einwilligung ohne klare optische und inhaltliche Trennung der völlig unterschiedlichen Zwecke (medizinisch-gesundheitliche Vorbereitung der Behandlung versus Social-Media-Werbung im Internet) verfehlt die grundlegenden Anforderungen an die Informiertheit und Bestimmtheit. Eine ausdrückliche, spezifisch getrennte Zustimmung exakt für diese sensiblen Gesundheitsdaten fehlt. Die Einwilligung in dieser undifferenzierten Form ist höchstwahrscheinlich vollumfänglich unwirksam.
+**Zur Gesundheitsabfrage:** Angaben zu Infektionen, Allergien und Blutgerinnung sind Gesundheitsdaten und damit besondere Kategorien nach Art. 9 Abs. 1 DSGVO. Ihre Verarbeitung ist verboten, soweit kein Ausnahmetatbestand greift. In Betracht kommt nur Art. 9 Abs. 2 lit. a — der aber eine **ausdrückliche** Einwilligung verlangt. Eine im Fließtext versteckte Klausel ist das Gegenteil davon; sie verfehlt zugleich das Transparenzgebot des Art. 7 Abs. 2 DSGVO, das eine klare Unterscheidbarkeit von den übrigen Sachverhalten fordert.
+
+**Zu den Fotos:** Hier liegt der zweite, davon völlig unabhängige Zweck — Werbung. Auch er ist nicht wirksam abgedeckt. Zum einen fehlt die Bestimmtheit: Eine Einwilligung muss „für den bestimmten Fall" erteilt werden, die Bündelung zweier sachfremder Zwecke in einem Satz verhindert das. Zum anderen können die Fotos selbst sensible Daten enthalten, wenn auf ihnen etwa Hauterkrankungen oder religiöse Motive erkennbar sind.
+
+**Richtig wäre:** zwei getrennte, optisch abgesetzte Einwilligungen mit jeweils eigener Unterschrift — eine ausdrückliche für die Gesundheitsdaten, eine separate für die Social-Media-Nutzung, letztere ohne jede Verknüpfung mit der Behandlung.
 :::
 :::
 
-Das Datenschutzrecht fordert Sie kontinuierlich auf, Datenkategorien zu unterscheiden und die Architektur der Einwilligung entsprechend sauber, granular und präzise auszugestalten. Zielen Sie immer auf informierte Entscheidungen statt auf verschleierte Zustimmungsfallen.
+## Übermittlung in Drittländer
 
-Die fundierte rechtliche Begründung einer Datenverarbeitung ist keine nebensächliche Formalie für Legal-Nerds, sondern das essenzielle Fundament, ohne das fast jedes digitale Geschäftsmodell zur juristischen Haftungsfalle wird.
+Die Rechtsgrundlage nach Art. 6 ist nicht die letzte Hürde. Verlassen die Daten den Europäischen Wirtschaftsraum, tritt mit Kapitel V der DSGVO eine **zweite, eigenständige Zulässigkeitsprüfung** hinzu. Der Grundgedanke des [Art. 44 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} ist, dass das europäische Schutzniveau nicht dadurch unterlaufen werden darf, dass man die Verarbeitung ins Ausland verlagert.
+
+Die Verordnung kennt dafür eine dreistufige Hierarchie. Auf der ersten Stufe steht der **Angemessenheitsbeschluss** der Kommission (Art. 45): Sie stellt für ein Drittland ein im Wesentlichen gleichwertiges Schutzniveau fest, und der Transfer ist dann ohne Weiteres zulässig. Fehlt ein solcher Beschluss, braucht es auf der zweiten Stufe **geeignete Garantien** (Art. 46) — in der Praxis vor allem Standarddatenschutzklauseln oder verbindliche interne Datenschutzvorschriften. Erst auf der dritten Stufe stehen die eng auszulegenden **Ausnahmen** des Art. 49, etwa die ausdrückliche Einwilligung für den Einzelfall.
+
+Die Geschichte dieser Vorschriften ist im Wesentlichen die Geschichte der Datenflüsse in die USA. Der Gerichtshof erklärte 2020 den *Privacy-Shield*-Angemessenheitsbeschluss für ungültig, weil US-Überwachungsprogramme beim Zugriff auf europäische Daten nicht auf das zwingend Erforderliche beschränkt sind und EU-Bürgern keine wirksamen Rechtsbehelfe zur Verfügung stehen (EuGH [GK], Urt. v. 16.07.2020, Rs. C-311/18 — *Schrems II*). Standarddatenschutzklauseln blieben gültig, aber der Gerichtshof verband sie mit einer neuen Pflicht: Der Exporteur muss im Einzelfall prüfen, ob das Schutzniveau im Empfängerland tatsächlich trägt — das sogenannte **Transfer Impact Assessment**. Seit Juli 2023 besteht mit dem **EU-US Data Privacy Framework** wieder ein Angemessenheitsbeschluss (Kommissionsbeschluss (EU) 2023/1795 v. 10.07.2023). Eine Nichtigkeitsklage dagegen hat das Gericht der Europäischen Union abgewiesen (EuG, Urt. v. 03.09.2025, Rs. T-553/23 — *Latombe*). Ob der Beschluss auch vor dem Gerichtshof Bestand hat, ist offen: Das Rechtsmittel ist dort anhängig (Rs. C-703/25 P).
+
+> **Normstand:** Dezember 2026. Die Frage eines „Schrems III" ist zu Semesterbeginn gegebenenfalls neu zu bewerten.
+
+Wie konkret das wird, zeigt eine Entscheidung, die eine Abmahnwelle ausgelöst hat: Das LG München I verurteilte einen Websitebetreiber wegen der **dynamischen Einbindung von Google Fonts**. Bei jedem Seitenaufruf wanderte die IP-Adresse der Nutzer an einen US-Server. Das berechtigte Interesse an einheitlicher Schriftdarstellung trug nicht, weil dieselben Schriften lokal gehostet werden konnten — mildere Mittel schlagen die Abwägung. Das Gericht sprach 100 Euro immateriellen Schadensersatz zu (Urt. v. 20.01.2022, Az. 3 O 17493/20). Dass es auch sehr viel teurer geht, zeigen zwei Behördenentscheidungen: 1,2 Milliarden Euro gegen Meta wegen jahrelanger US-Transfers, bei denen auch die Standardklauseln von 2021 samt ergänzenden Maßnahmen nicht ausreichten (DPC Irland, 12.05.2023), und 290 Millionen Euro gegen Uber wegen der Übermittlung von Standort-, Zahlungs- und Gesundheitsdaten europäischer Fahrer (Autoriteit Persoonsgegevens, August 2024).
+
+::: {.quick-check}
+Ein deutsches Start-up nutzt einen US-Cloud-Dienst. Der Anbieter ist nach dem EU-US Data Privacy Framework zertifiziert. Was folgt daraus?
+
+- Der Transfer ist unzulässig, weil die USA kein angemessenes Schutzniveau bieten
+- **Der Transfer ist auf Stufe 1 der Hierarchie gedeckt; die Rechtsgrundlage der Verarbeitung nach Art. 6 DSGVO ist davon unabhängig weiterhin erforderlich**
+- Der Transfer ist zulässig und ersetzt zugleich die Rechtsgrundlage nach Art. 6 DSGVO
+:::
+
+## Datenschutz und generative KI
+
+Keine Anwendung stellt die Rechtsgrundlagenfrage derzeit schärfer als das Training generativer KI-Modelle. Hier laufen alle Fäden dieses Kapitels zusammen — und das Thema verbindet den Rechtsteil mit dem, was Sie in den Einheiten 4 und 5 über Agency und Bias gehört haben.
+
+Die erste Frage ist die nach der **Rechtsgrundlage**. Einwilligung scheidet praktisch aus: Für Trainingsdatensätze in Milliardengröße ist sie nicht einzuholen, und ihre jederzeitige Widerruflichkeit nach Art. 7 Abs. 3 DSGVO kollidiert damit, dass trainierte Modellgewichte sich nicht ohne Weiteres zurückrechnen lassen. Die Anbieter stützen sich deshalb nahezu durchgängig auf das **berechtigte Interesse** nach Art. 6 Abs. 1 lit. f. Das OLG Köln hat diese Konstruktion in einem Eilverfahren vorläufig gebilligt: Meta darf öffentlich gepostete Nutzerinhalte für das Training verwenden, sofern ein Widerspruch möglich bleibt (Urt. v. 23.05.2025, Az. 15 UKl 2/25). Entscheidend ist das Wort *vorläufig* — es handelte sich um eine summarische Prüfung im einstweiligen Rechtsschutz, nicht um eine Hauptsacheentscheidung. Der Europäische Datenschutzausschuss hat in seiner Stellungnahme 28/2024 betont, dass lit. f als Grundlage in Betracht kommt, aber stets eine konkrete Abwägung im Einzelfall verlangt — eine pauschale Freistellung für KI-Training gibt es nicht.
+
+Die zweite Frage ist die der **Zweckbindung**. Daten, die erhoben wurden, damit jemand ein soziales Netzwerk nutzen kann, werden nun für etwas ganz anderes verwendet. Art. 6 Abs. 4 DSGVO verlangt dafür die Prüfung der Zweckvereinbarkeit — unter anderem danach, womit die betroffene Person vernünftigerweise rechnen musste.
+
+Die dritte und konzeptionell interessanteste Frage lautet: **Enthält das Modell selbst personenbezogene Daten?** Erinnern Sie sich an den Dreikriterientest aus Kapitel 1. Lässt sich aus einem Sprachmodell eine spezifische Aussage über eine bestimmte Person ableiten, ist das Kriterium *No Inference* verletzt. Das macht die Modellgewichte noch nicht automatisch personenbezogen, löst aber eine weitere Prüfung aus. Angriffe wie Membership Inference oder Training-Data-Extraction zeigen, dass das keine theoretische Sorge ist. Davon hängt praktisch alles ab: Sind die Gewichte personenbezogen, greifen Löschungs- und Widerspruchsrecht auch gegenüber dem Modell — mit der offenen technischen Frage, ob *machine unlearning* das überhaupt leisten kann.
 
 ::: {.drag-exercise}
-Die Verarbeitung von sensiblen Daten, wie beispielsweise *Gesundheitsdaten*, unterliegt einem prinzipiellen Verbot gemäß *Art. 9 DSGVO*. Ausnahmen sind nur unter strengen Bedingungen möglich, etwa einer *ausdrücklichen* Einwilligung, die klar vom restlichen Text *abgehoben* erteilt werden muss.
+Für das Training generativer Modelle mit personenbezogenen Daten stützen sich Anbieter in der Praxis fast durchgängig auf das *berechtigte Interesse* nach Art. 6 Abs. 1 lit. f, weil eine Einwilligung wegen ihrer jederzeitigen *Widerruflichkeit* kaum tragfähig wäre. Ob die Modellgewichte selbst personenbezogen sind, entscheidet sich daran, ob aus ihnen eine spezifische Aussage über eine bestimmte Person *abgeleitet* werden kann.
 :::
+
+Damit ist die Frage beantwortet, wann eine Verarbeitung erlaubt ist. Offen bleibt die Gegenseite: Was erfährt die betroffene Person davon, und was kann sie dagegen unternehmen? Das ist der Gegenstand der nächsten Einheit — einschließlich des Widerspruchsrechts, das im KI-Kontext gerade eben schon aufgetaucht ist.
+
+## Quellen
+
+### Normen & Standards
+
+- Verordnung (EU) 2016/679 (DSGVO), insb. Art. 4 Nr. 11, Art. 6, 7, 8, 9, 44–49. <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679>
+- Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG), § 25. <https://www.gesetze-im-internet.de/ttdsg/>
+- Richtlinie 2002/58/EG (ePrivacy-Richtlinie), Art. 5 Abs. 3.
+- Durchführungsbeschluss (EU) 2023/1795 der Kommission v. 10.07.2023 (EU-US Data Privacy Framework).
+- Europäischer Datenschutzausschuss, Opinion 28/2024 on AI models.
+- Datenschutzkonferenz (DSK), Positionsbestimmung zu Pur-Abo-Modellen (2023).
+
+### Rechtsprechung
+
+- EuGH, Urt. v. 01.10.2019, Rs. C-673/17 (Planet49) — vorangekreuzte Kästchen
+- EuGH (GK), Urt. v. 16.07.2020, Rs. C-311/18 (Schrems II) — Privacy Shield ungültig
+- EuG, Urt. v. 03.09.2025, Rs. T-553/23 (Latombe) — Klage gegen das Data Privacy Framework abgewiesen (Rechtsmittel C-703/25 P anhängig)
+- EuGH, Urt. v. 04.10.2024, Rs. C-446/21 (Schrems/Meta) — Art. 9 Abs. 2 lit. e eng
+- EuGH, Rs. C-184/20 (Vyriausioji) — mittelbare Offenbarung sensibler Daten
+- BGH, Urt. v. 28.05.2020, Az. I ZR 7/16 (Planet49)
+- OLG Frankfurt a. M., Urt. v. 11.12.2025, Az. 6 U 81/23 — § 25 TDDDG als Jedermann-Norm
+- OLG Köln, Urt. v. 19.01.2024, Az. 6 U 80/23 — Symmetrie der Banner-Buttons
+- OLG Köln, Urt. v. 23.05.2025, Az. 15 UKl 2/25 — KI-Training auf Grundlage berechtigter Interessen (Eilverfahren)
+- OLG München, Urt. v. 23.04.2026, Az. 29 U 599/24 e — Koppelung Kundenkonto/Newsletter
+- LG München I, Urt. v. 29.11.2022, Az. 33 O 14766/19 — Cookie-Banner Focus.de
+- LG München I, Urt. v. 20.01.2022, Az. 3 O 17493/20 — Google Fonts
+- VG Berlin, Urt. v. 28.05.2026, Az. 42 K 98/26 — Empfängerkategorien genügen nicht
+- DPC (Irland), Bescheid v. 12.05.2023 — 1,2 Mrd. Euro gegen Meta
+- Autoriteit Persoonsgegevens (NL), Bescheid v. August 2024 — 290 Mio. Euro gegen Uber

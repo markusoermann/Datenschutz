@@ -14,15 +14,17 @@ author:
     affiliation: THWS FIW
 
 # Semester-Daten
-semester: "SoSe 26"
+semester: "SoSe 27"
 course: "ELSI und Digitalisierung"
-version: "1.0"
+version: "2.0"
+faculty: "Fakultät Informatik und Wirtschaftsinformatik"
 
 # --- Ausgabe-Formate ---
-format: moodle-html
+format:
+  moodle-html: default
 ---
 
-Willkommen bei **Datenschutzrecht**, einem Modul des Studiengangs Digitale Gesellschaft (Bachelor of Science) an der THWS. In vier Lerneinheiten arbeiten wir uns von den historischen und dogmatischen Grundlagen der DSGVO über die Rechtsgrundlagen der Datenverarbeitung und die Rechte der Betroffenen bis zu den technisch-organisatorischen Pflichten und der behördlichen wie zivilrechtlichen Durchsetzung vor. Vorkenntnisse im Datenschutzrecht werden nicht vorausgesetzt; vorausgesetzt wird die Bereitschaft, sich mit den Grundnormen der DSGVO an konkreten Fällen aus der Praxis auseinanderzusetzen.
+Willkommen bei **Datenschutzrecht**, einem Modul des Studiengangs Digitale Gesellschaft (Bachelor of Science) an der THWS. Der Datenschutzblock bildet die Einheiten 10 bis 14 des Moduls. In vier Lerneinheiten arbeiten wir uns von den historischen und dogmatischen Grundlagen der DSGVO über die Rechtsgrundlagen der Datenverarbeitung und die Rechte der Betroffenen bis zu den technisch-organisatorischen Pflichten und der behördlichen wie zivilrechtlichen Durchsetzung vor. Vorkenntnisse im Datenschutzrecht werden nicht vorausgesetzt; vorausgesetzt wird die Bereitschaft, sich mit den Grundnormen der DSGVO an konkreten Fällen aus der Praxis auseinanderzusetzen.
 
 Jede Einheit unten ist ein eigenständiges, interaktives Skript: Lesen Sie es im Browser, arbeiten Sie die eingebetteten Quick-Checks, Fallstudien und Widgets durch, und nutzen Sie die im Text verlinkten Primärquellen (Normen, Urteile) für die Vertiefung.
 
@@ -32,9 +34,11 @@ Jede Einheit unten ist ein eigenständiges, interaktives Skript: Lesen Sie es im
 |---|---|
 | **Studiengang** | Digitale Gesellschaft (B.Sc.), THWS FIW |
 | **Modul** | ELSI und Digitalisierung |
-| **Semester** | Sommersemester 2026 |
+| **Semester** | Sommersemester 2027 |
 | **Dozent** | Prof. Dr. iur. Markus Oermann, M.A. (THWS FIW) |
-| **Format** | 4 Lerneinheiten, Single Source Publishing (interaktives Skript + PDF) |
+| **Format** | 4 Lerneinheiten (Einheiten 10–14), Single Source Publishing (interaktives Skript + PDF) |
+| **Prüfung** | Portfolio (soP gem. §§ 26, 27 APO) |
+| **Normstand** | Dezember 2026 |
 | **Sprache** | Deutsch |
 | **DOI** | [![DOI](media/zenodo-doi-badge.svg)](https://doi.org/10.5281/zenodo.22932605) |
 
@@ -48,37 +52,37 @@ Jede Einheit unten ist ein eigenständiges, interaktives Skript: Lesen Sie es im
 
 ### Teil I · Grundlagen
 
-Das dogmatische Fundament des Datenschutzrechts: Abgrenzung zur Datensicherheit, historische Herleitung aus dem Volkszählungsurteil, Mehrebenensystem sowie Anwendungsbereich und Grundsätze der DSGVO.
+Das dogmatische Fundament: Abgrenzung von Datenschutz und Datensicherheit, Herleitung der informationellen Selbstbestimmung aus dem Volkszählungsurteil, das Mehrebenensystem der Rechtsquellen sowie Anwendungsbereich, Schlüsselbegriffe und Grundsätze der DSGVO.
 
 | Nr | Einheit | Was Sie lernen | Reader |
 |----|------|------|------|
-| 1 | [Einführung und Grundfragen](01_datenschutz_einfuehrung.html) | Datenschutz vs. Datensicherheit, Volkszählungsurteil & informationelle Selbstbestimmung, Mehrebenensystem (DSGVO/BDSG/Landesrecht), räumlicher & sachlicher Anwendungsbereich (Art. 2, 3 DSGVO), personenbezogene Daten & Verarbeitung (Art. 4 DSGVO), Grundsätze der Verarbeitung (Art. 5 DSGVO) | [PDF](01_datenschutz_einfuehrung.pdf) |
+| 1 | [Grundlagen, Schutzgut und Anwendungsbereich](01_datenschutz_einfuehrung.html) | Datenschutz vs. Datensicherheit, kein „Dateneigentum", Volkszählungsurteil & informationelle Selbstbestimmung, Panopticon & Chilling Effect, IT-Grundrecht, Mehrebenensystem (DSGVO/BDSG/TDDDG/Landesrecht), sachlicher & räumlicher Anwendungsbereich (Art. 2, 3), personenbezogene Daten & Verarbeitung (Art. 4 Nr. 1, 2), Pseudonymisierung & Anonymisierung (Art. 4 Nr. 5), Rollen: Verantwortlicher, gemeinsam Verantwortliche, Auftragsverarbeiter (Art. 4 Nr. 7/8, 26, 28), Grundsätze (Art. 5) | [PDF](01_datenschutz_einfuehrung.pdf) |
 
-### Teil II · Rechtsgrundlagen & Betroffenenrechte
+### Teil II · Zulässigkeit und Rechte
 
-Wann eine Verarbeitung überhaupt zulässig ist und welche Ansprüche Betroffenen zustehen: vom Verbot mit Erlaubnisvorbehalt über die Einwilligung bis zu Informationspflichten und dem Katalog der Betroffenenrechte.
-
-| Nr | Einheit | Was Sie lernen | Reader |
-|----|------|------|------|
-| 2 | [Rechtsgrundlagen der Datenverarbeitung](02_datenschutz_rechtsgrundlagen.html) | Verbot mit Erlaubnisvorbehalt, Erlaubnistatbestände des Art. 6 DSGVO, Wirksamkeitsvoraussetzungen der Einwilligung (Art. 7 DSGVO), besondere Kategorien personenbezogener Daten (Art. 9 DSGVO) | [PDF](02_datenschutz_rechtsgrundlagen.pdf) |
-| 3 | [Informationspflichten und Betroffenenrechte](03_datenschutz_betroffenenrechte.html) | Informationspflichten bei Direkt- und Dritterhebung (Art. 12–14 DSGVO), Pflichtangaben der Datenschutzerklärung, Betroffenenrechte auf Berichtigung, Löschung, Einschränkung, Übertragbarkeit und Widerspruch (Art. 16–21 DSGVO), Auskunftsrecht als Türöffner (Art. 15 DSGVO) | [PDF](03_datenschutz_betroffenenrechte.pdf) |
-
-### Teil III · Technik, Organisation und Durchsetzung
-
-Wie Datenschutz technisch-organisatorisch umgesetzt und im Ernstfall durchgesetzt wird: TOMs und Privacy by Design, Dokumentations- und Meldepflichten sowie das Sanktions- und Haftungsregime der DSGVO.
+Wann eine Verarbeitung erlaubt ist und welche Ansprüche Betroffenen zustehen — vom Verbot mit Erlaubnisvorbehalt über Cookies und Drittlandtransfer bis zum Verbot der Maschinenentscheidung.
 
 | Nr | Einheit | Was Sie lernen | Reader |
 |----|------|------|------|
-| 4 | [Technik, Organisation und Durchsetzung](04_datenschutz_technik_organisation_durchsetzung.html) | Technische und organisatorische Maßnahmen (Art. 32 DSGVO), Stand der Technik & Standard-Datenschutzmodell, Privacy by Design/Default (Art. 25 DSGVO), Dokumentations- und Meldepflichten (VvT, DSFA, Breach-Meldung), Datenschutzbeauftragter (Art. 37 DSGVO, § 38 BDSG), Bußgelder (Art. 83 DSGVO) und Schadensersatz (Art. 82 DSGVO) | [PDF](04_datenschutz_technik_organisation_durchsetzung.pdf) |
+| 2 | [Rechtsgrundlagen der Datenverarbeitung](02_datenschutz_rechtsgrundlagen.html) | Verbot mit Erlaubnisvorbehalt, die sechs Erlaubnistatbestände (Art. 6), Wirksamkeit der Einwilligung & Koppelungsverbot (Art. 7), Einwilligung Minderjähriger (Art. 8), besondere Kategorien (Art. 9), Cookies und Endgerätezugriff (§ 25 TDDDG, ePrivacy), Drittlandtransfer & Schrems-Rechtsprechung (Art. 44 ff.), generative KI als Rechtsgrundlagenproblem | [PDF](02_datenschutz_rechtsgrundlagen.pdf) |
+| 3 | [Transparenz, Betroffenenrechte und automatisierte Entscheidungen](03_datenschutz_betroffenenrechte.html) | Informationspflichten bei Direkt- und Dritterhebung (Art. 12–14), Pflichtangaben der Datenschutzerklärung, Auskunftsrecht als Türöffner und die Reichweite des Kopienanspruchs (Art. 15), Berichtigung, Löschung, Einschränkung, Übertragbarkeit, Widerspruch (Art. 16–21), Verbot ausschließlich automatisierter Einzelentscheidungen und Scoring (Art. 22) | [PDF](03_datenschutz_betroffenenrechte.pdf) |
+
+### Teil III · Umsetzung und Durchsetzung
+
+Wie Datenschutz technisch-organisatorisch umgesetzt und im Ernstfall durchgesetzt wird: Dokumentation, Technikgestaltung, Meldepflichten, interne und externe Kontrolle sowie das Sanktions- und Haftungsregime.
+
+| Nr | Einheit | Was Sie lernen | Reader |
+|----|------|------|------|
+| 4 | [Technik, Organisation und Durchsetzung](04_datenschutz_technik_organisation_durchsetzung.html) | Rechenschaftspflicht (Art. 5 Abs. 2, 24), Verzeichnis von Verarbeitungstätigkeiten (Art. 30), Datenschutz-Folgenabschätzung (Art. 35), TOMs & Stand der Technik (Art. 32), Standard-Datenschutzmodell, Privacy by Design/Default (Art. 25), Melde- und Benachrichtigungspflichten (Art. 33, 34), Datenschutzbeauftragter (Art. 37–39, § 38 BDSG), Aufsicht & One-Stop-Shop, Bußgelder (Art. 83), Schadensersatz (Art. 82), Straftatbestände, Videoüberwachung | [PDF](04_datenschutz_technik_organisation_durchsetzung.pdf) |
 
 ## Zitation
 
 Dieser Kurs ist auf Zenodo archiviert und über eine DOI zitierfähig. Der Badge oben verweist auf die *Concept-DOI*, die immer auf die jeweils neueste Version auflöst.
 
 - **Concept-DOI (alle Versionen):** [10.5281/zenodo.22932605](https://doi.org/10.5281/zenodo.22932605)
-- **Diese Version (SoSe 26, v1.0.0):** [10.5281/zenodo.22932606](https://doi.org/10.5281/zenodo.22932606)
+- **Diese Version (SoSe 27, v2.0.0):** [10.5281/zenodo.22932606](https://doi.org/10.5281/zenodo.22932606)
 
-> Oermann, M. (2026). *Datenschutzrecht: Kursmaterialien* (Version 1.0.0) [Lehrmaterial]. Zenodo. <https://doi.org/10.5281/zenodo.22932605>
+> Oermann, M. (2027). *Datenschutzrecht: Kursmaterialien* (Version 2.0.0) [Lehrmaterial]. Zenodo. <https://doi.org/10.5281/zenodo.22932605>
 
 ## Dozent
 

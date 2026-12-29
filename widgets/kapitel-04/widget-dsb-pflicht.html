@@ -47,7 +47,7 @@
             
             <!-- Step 2 -->
             <div id="step-2" class="step">
-                <div class="question">Besteht die <strong>Kerntätigkeit</strong> des Unternehmens in der systematischen, weitreichenden Überwachung von Personen ODER der Verarbeitung sensibler Daten (Art. 9 DSGVO)?</div>
+                <div class="question">Besteht die <strong>Kerntätigkeit</strong> des Unternehmens in der umfangreichen, regelmäßigen und systematischen Überwachung von Personen ODER der umfangreichen Verarbeitung sensibler Daten (Art. 9 DSGVO) oder von Strafdaten (Art. 10 DSGVO)?</div>
                 <div class="context-note">(z.B. Detektei, Krankenhaus, Scoring-Dienstleister)</div>
                 <div class="btn-group" style="margin-top:20px;">
                     <button onclick="showResult('yes', 'Art. 37 DSGVO: Bei dieser Kerntätigkeit ist ein DSB ungeachtet der Mitarbeiterzahl europaweit Pflicht.')">Ja</button>
@@ -61,7 +61,17 @@
                 <div class="context-note">(Der "deutsche Sonderweg". Dazu zählen auch Teilzeitkräfte und Praktikanten mit regelmäßigen PC-Anwendungen.)</div>
                 <div class="btn-group" style="margin-top:20px;">
                     <button onclick="showResult('yes', '§ 38 BDSG: Die deutsche 20-Personen-Grenze ist überschritten. Ein DSB ist zwingend zu bestellen.')">Ja</button>
-                    <button onclick="showResult('no', 'Weder DSGVO noch das strenge deutsche BDSG greifen ein. Ein DSB muss nicht zwingend benannt werden (kann aber freiwillig bestellt werden).')">Nein</button>
+                    <button onclick="nextStep(4)">Nein</button>
+                </div>
+            </div>
+            
+            <!-- Step 4 -->
+            <div id="step-4" class="step">
+                <div class="question">Unterliegen Verarbeitungen einer <strong>Datenschutz-Folgenabschätzung</strong> ODER werden Daten geschäftsmäßig zur (auch anonymisierten) Übermittlung oder für Markt- oder Meinungsforschung verarbeitet?</div>
+                <div class="context-note">(§ 38 Abs. 1 Satz 2 BDSG, z.B. Auskunftei, Adresshandel, Marktforschungsinstitut)</div>
+                <div class="btn-group" style="margin-top:20px;">
+                    <button onclick="showResult('yes', '§ 38 Abs. 1 Satz 2 BDSG: Ein DSB ist unabhängig von der Zahl der Beschäftigten zu benennen.')">Ja</button>
+                    <button onclick="showResult('no', 'Weder Art. 37 DSGVO noch § 38 BDSG greifen ein. Ein DSB muss nicht zwingend benannt werden (kann aber freiwillig bestellt werden).')">Nein</button>
                 </div>
             </div>
             
