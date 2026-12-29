@@ -24,7 +24,7 @@ format:
   moodle-html: default
 ---
 
-Willkommen bei **Datenschutzrecht**, einem Modul des Studiengangs Digitale Gesellschaft (Bachelor of Science) an der THWS. Der Datenschutzblock bildet die Einheiten 10 bis 14 des Moduls. In vier Lerneinheiten arbeiten wir uns von den historischen und dogmatischen Grundlagen der DSGVO über die Rechtsgrundlagen der Datenverarbeitung und die Rechte der Betroffenen bis zu den technisch-organisatorischen Pflichten und der behördlichen wie zivilrechtlichen Durchsetzung vor. Vorkenntnisse im Datenschutzrecht werden nicht vorausgesetzt; vorausgesetzt wird die Bereitschaft, sich mit den Grundnormen der DSGVO an konkreten Fällen aus der Praxis auseinanderzusetzen.
+Willkommen bei **Datenschutzrecht**, einem Modul des Studiengangs Digitale Gesellschaft (Bachelor of Science) an der THWS. Der Datenschutzblock bildet die Einheiten 10 bis 14 des Moduls. In vier Lerneinheiten (Einheiten 10 bis 13) arbeiten wir uns von den historischen und dogmatischen Grundlagen der DSGVO über die Rechtsgrundlagen der Datenverarbeitung und die Rechte der Betroffenen bis zu den technisch-organisatorischen Pflichten und der behördlichen wie zivilrechtlichen Durchsetzung vor. Einheit 14 dient der Integration, der Fallbesprechung und der Portfolio-Sprechstunde. Vorkenntnisse im Datenschutzrecht werden nicht vorausgesetzt; vorausgesetzt wird die Bereitschaft, sich mit den Grundnormen der DSGVO an konkreten Fällen aus der Praxis auseinanderzusetzen.
 
 Jede Einheit unten ist ein eigenständiges, interaktives Skript: Lesen Sie es im Browser, arbeiten Sie die eingebetteten Quick-Checks, Fallstudien und Widgets durch, und nutzen Sie die im Text verlinkten Primärquellen (Normen, Urteile) für die Vertiefung.
 
@@ -36,7 +36,7 @@ Jede Einheit unten ist ein eigenständiges, interaktives Skript: Lesen Sie es im
 | **Modul** | ELSI und Digitalisierung |
 | **Semester** | Sommersemester 2027 |
 | **Dozent** | Prof. Dr. iur. Markus Oermann, M.A. (THWS FIW) |
-| **Format** | 4 Lerneinheiten (Einheiten 10–14), Single Source Publishing (interaktives Skript + PDF) |
+| **Format** | 4 Lerneinheiten (Einheiten 10–13) und eine Integrationssitzung (Einheit 14), Single Source Publishing (interaktives Skript + PDF) |
 | **Prüfung** | Portfolio (soP gem. §§ 26, 27 APO) |
 | **Normstand** | Dezember 2026 |
 | **Sprache** | Deutsch |
@@ -60,7 +60,7 @@ Das dogmatische Fundament: Abgrenzung von Datenschutz und Datensicherheit, Herle
 
 ### Teil II · Zulässigkeit und Rechte
 
-Wann eine Verarbeitung erlaubt ist und welche Ansprüche Betroffenen zustehen — vom Verbot mit Erlaubnisvorbehalt über Cookies und Drittlandtransfer bis zum Verbot der Maschinenentscheidung.
+Wann eine Verarbeitung erlaubt ist und welche Ansprüche Betroffenen zustehen: vom Verbot mit Erlaubnisvorbehalt über Cookies und Drittlandtransfer bis zum Verbot der Maschinenentscheidung.
 
 | Nr | Einheit | Was Sie lernen | Reader |
 |----|------|------|------|
