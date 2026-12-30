@@ -21,7 +21,8 @@ faculty: "Fakultät Informatik und Wirtschaftsinformatik"
 # --- Ausgabe-Formate ---
 format:
   moodle-html: default
-  reader-typst: default
+  reader-typst:
+    variant: -smart  # Anführungszeichen unverändert an Typst übergeben (Quarto ab 1.11)
 ---
 
 ::: {.callout-tip title="Lernziele"}
@@ -36,7 +37,7 @@ Nach diesem Kapitel können Sie:
 
 Die beiden ersten Einheiten haben die Perspektive des Verantwortlichen eingenommen: Wann gilt die DSGVO, und worauf darf er eine Verarbeitung stützen? Diese Einheit dreht die Blickrichtung um. Sie fragt, was die betroffene Person von alledem erfährt und was sie dagegen unternehmen kann.
 
-Beides hängt zusammen. Rechte, von deren Voraussetzungen man nichts weiß, sind wertlos. Die DSGVO baut deshalb zweistufig: Zuerst erzeugt sie Transparenz, teils ungefragt (Informationspflichten), teils auf Verlangen (Auskunftsrecht). Darauf setzen die eigentlichen Kontrollrechte auf: Berichtigung, Löschung, Einschränkung, Übertragbarkeit, Widerspruch. Am Ende steht die Vorschrift, die für ein Modul zur digitalen Ethik die interessanteste der ganzen Verordnung ist: Art. 22, das Verbot, einer Maschinenentscheidung unterworfen zu werden.
+Beides hängt zusammen. Rechte, von deren Existenz man nichts weiß, sind wertlos. Die DSGVO baut deshalb zweistufig: Zuerst erzeugt sie Transparenz, teils ungefragt (Informationspflichten), teils auf Verlangen (Auskunftsrecht). Darauf setzen die eigentlichen Kontrollrechte auf: Berichtigung, Löschung, Einschränkung, Übertragbarkeit, Widerspruch. Am Ende steht die Vorschrift, die für ein Modul zur digitalen Ethik die interessanteste der ganzen Verordnung ist: Art. 22, das Verbot, einer Maschinenentscheidung unterworfen zu werden.
 
 ## Transparenz durch Informationspflichten
 
@@ -84,7 +85,7 @@ Der Anspruch umfasst zunächst die Bestätigung, *ob* überhaupt verarbeitet wir
 
 Drei Klarstellungen der Rechtsprechung sollten Sie kennen.
 
-**Erstens ist Art. 15 ein Jedermann-Recht.** Die betroffene Person muss kein datenschutzspezifisches Interesse nachweisen; das Motiv ist grundsätzlich unerheblich (EuGH, Urt. v. 26.10.2023, Rs. C-307/22). Bedingungslos ist das Recht dennoch nicht: Schon ein erster Antrag kann exzessiv im Sinne des Art. 12 Abs. 5 sein, wenn der Verantwortliche eine Missbrauchsabsicht nachweist (EuGH, Urt. v. 19.03.2026, Rs. C-526/24). Zur Reichweite hat der Gerichtshof außerdem entschieden, dass Auskunft über Zeitpunkt und Zwecke von Datenabfragen verlangt werden kann, grundsätzlich aber nicht über die Identität der Beschäftigten, die sie vorgenommen haben; dass der Verantwortliche eine Bank ist und die betroffene Person dort auch beschäftigt war, ändert an der Reichweite grundsätzlich nichts (EuGH, Urt. v. 22.06.2023, Rs. C-579/21 — *Pankki S*). Auf nationaler Ebene hat etwa das OLG Celle ein Auskunftsbegehren für zulässig gehalten, das erkennbar nur der Vorbereitung einer Rückforderung von Versicherungsbeiträgen diente (Urt. v. 15.12.2022, Az. 8 U 165/22).
+**Erstens muss die betroffene Person muss kein datenschutzspezifisches Interesse nachweisen**; das Motiv ist grundsätzlich unerheblich (EuGH, Urt. v. 26.10.2023, Rs. C-307/22). Bedingungslos ist das Recht dennoch nicht: Schon ein erster Antrag kann exzessiv im Sinne des Art. 12 Abs. 5 sein, wenn der Verantwortliche eine Missbrauchsabsicht nachweist (EuGH, Urt. v. 19.03.2026, Rs. C-526/24). Zur Reichweite hat der Gerichtshof außerdem entschieden, dass Auskunft über Zeitpunkt und Zwecke von Datenabfragen verlangt werden kann, grundsätzlich aber nicht über die Identität der Beschäftigten, die sie vorgenommen haben; dass der Verantwortliche eine Bank ist und die betroffene Person dort auch beschäftigt war, ändert an der Reichweite grundsätzlich nichts (EuGH, Urt. v. 22.06.2023, Rs. C-579/21 — *Pankki S*). Auf nationaler Ebene hat etwa das OLG Celle ein Auskunftsbegehren für zulässig gehalten, das erkennbar nur der Vorbereitung einer Rückforderung von Versicherungsbeiträgen diente (Urt. v. 15.12.2022, Az. 8 U 165/22).
 
 **Zweitens sind grundsätzlich konkrete Empfänger zu benennen**, nicht bloß Empfängerkategorien, es sei denn, die konkreten Empfänger lassen sich noch nicht identifizieren (EuGH, Urt. v. 12.01.2023, Rs. C-154/21).
 
@@ -99,7 +100,7 @@ Ein Jurist besteht 2018 vor dem Landesjustizprüfungsamt Nordrhein-Westfalen die
 ::: {.solution}
 **Lösung:** Der Anspruch besteht, und zwar unentgeltlich.
 
-**Personenbezug:** Schriftliche Prüfungsleistungen und die darauf bezogenen Prüfergutachten sind ihrem **gesamten Inhalt nach** personenbezogene Daten des Prüflings. Sie spiegeln Kenntnisstand, Kompetenzniveau, Gedankengänge und Urteilsvermögen wider; bei handschriftlichen Arbeiten kommen kalligraphische Informationen hinzu. Auch die Anmerkungen der Prüfer sind Daten *des Prüflings*, weil sie dessen Leistung dokumentieren. Das Bundesverwaltungsgericht knüpft damit ausdrücklich an die Nowak-Entscheidung des EuGH an (Rs. C-434/16, Urt. v. 20.12.2017).
+**Personenbezug:** Schriftliche Prüfungsleistungen und die darauf bezogenen Prüfergutachten sind ihrem **gesamten Inhalt nach** personenbezogene Daten des Prüflings. Sie spiegeln Kenntnisstand, Kompetenzniveau, Gedankengänge und Urteilsvermögen wider; bei handschriftlichen Arbeiten kommen kalligraphische Informationen hinzu. Auch die Anmerkungen der Prüfer sind Daten *des Prüflings*, weil sie dessen Leistung dokumentieren.
 
 **Kopienanspruch:** Weil der Verarbeitungszusammenhang **ausschließlich** aus Daten des Klägers besteht, führen die extensive wie die restriktive Auslegung des Art. 15 Abs. 3 zum selben Ergebnis, denn eine Extrahierung der Daten aus dem Dokument ist schlicht nicht möglich. Der Streit um die Reichweite des Kopienanspruchs musste deshalb nicht entschieden werden.
 
@@ -117,7 +118,7 @@ Die Grenzen des Auskunftsrechts liegen zum einen in Art. 15 Abs. 4, wonach die R
 Eine Arbeitnehmerin verlangt von ihrem Arbeitgeber nach Art. 15 DSGVO Auskunft, um eine Kündigungsschutzklage vorzubereiten. Wie ist das zu bewerten?
 
 - Der Anspruch entfällt, weil das Motiv datenschutzfremd ist
-- **Der Anspruch besteht; Art. 15 DSGVO ist ein Jedermann-Recht und macht die Motivlage nicht zur Voraussetzung**
+- **Der Anspruch besteht; Art. 15 DSGVO macht die Motivlage nicht zur Voraussetzung**
 - Der Anspruch besteht, umfasst aber in jedem Fall die vollständigen Kopien aller internen E-Mails
 :::
 

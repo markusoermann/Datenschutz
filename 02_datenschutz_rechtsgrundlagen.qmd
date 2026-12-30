@@ -21,7 +21,8 @@ faculty: "Fakultät Informatik und Wirtschaftsinformatik"
 # --- Ausgabe-Formate ---
 format:
   moodle-html: default
-  reader-typst: default
+  reader-typst:
+    variant: -smart  # Anführungszeichen unverändert an Typst übergeben (Quarto ab 1.11)
 ---
 
 ::: {.callout-tip title="Lernziele"}
@@ -37,20 +38,20 @@ Nach diesem Kapitel können Sie:
 
 Kapitel 1 endete mit einer offenen Frage. Der Grundsatz der Rechtmäßigkeit aus Art. 5 Abs. 1 lit. a DSGVO sagt, dass jede Verarbeitung eine Erlaubnis braucht. Woraus sich diese Erlaubnis ergibt, sagt er nicht. Darum geht es in dieser Einheit.
 
-Wir arbeiten uns dabei vom Allgemeinen zum Konkreten vor: zuerst die Grundstruktur und der Katalog der Erlaubnistatbestände, dann die Einwilligung, die in der Praxis am meisten missverstanden wird, danach drei Konstellationen, in denen die Rechtsgrundlagenfrage besonders scharf gestellt wird: Cookies, sensible Daten und der Transfer in Drittländer. Am Ende steht die derzeit umstrittenste Anwendung überhaupt: das Training generativer KI-Modelle mit personenbezogenen Daten.
+Wir arbeiten uns dabei vom Allgemeinen zum Konkreten vor: zuerst die Grundstruktur und der Katalog der Erlaubnistatbestände, dann die Einwilligung, danach drei Konstellationen, in denen die Rechtsgrundlagenfrage besonders scharf gestellt wird: Cookies, sensible Daten und der Transfer in Drittländer. Am Ende steht die derzeit umstrittenste Anwendung überhaupt: das Training generativer KI-Modelle mit personenbezogenen Daten.
 
 ## Das Verbot mit Erlaubnisvorbehalt
 
-Unsere Rechtsordnung funktioniert im Grundsatz nach dem Prinzip der allgemeinen Handlungsfreiheit: Erlaubt ist, was nicht verboten ist. Das Datenschutzrecht kehrt dieses Verhältnis um. Jede Verarbeitung personenbezogener Daten ist zunächst **verboten**; zulässig wird sie erst, wenn sich der Verantwortliche auf einen gesetzlichen Erlaubnistatbestand stützen kann. Juristen nennen diese Konstruktion ein **Verbot mit Erlaubnisvorbehalt**.
+Unsere Rechtsordnung funktioniert im Grundsatz nach dem Prinzip der allgemeinen Handlungsfreiheit: Erlaubt ist, was nicht verboten ist. Das Datenschutzrecht kehrt dieses Verhältnis um. Jede Verarbeitung personenbezogener Daten ist zunächst **verboten**; zulässig wird sie erst, wenn sich der Verantwortliche auf einen gesetzlich vorgesehenen Erlaubnistatbestand stützen kann. Juristen nennen diese Konstruktion ein **Verbot mit Erlaubnisvorbehalt**.
 
-Das ist kein Formalismus, sondern folgt aus dem Schutzgut. Wer über fremde Daten verfügt, verfügt über ein Stück fremder Persönlichkeit; die Beweislast dafür, dass dies in Ordnung geht, soll nicht bei der betroffenen Person liegen. Praktisch heißt das: Bevor Sie eine einzige Zeile Code schreiben, die Nutzerdaten verarbeitet, müssen Sie benennen können, worauf Sie sich stützen.
+Das ist kein Formalismus, sondern folgt aus dem Schutzgut. Wer über fremde Daten verfügt, verfügt über ein Stück fremder Persönlichkeit; die Legitimationslast dafür, dass dies in Ordnung geht, soll nicht bei der betroffenen Person liegen. Praktisch heißt das: Bevor Sie eine einzige Zeile Code schreiben, die Nutzerdaten verarbeitet, müssen Sie benennen können, worauf Sie sich stützen.
 
 ::: {.flip-card}
 #### Verbot mit Erlaubnisvorbehalt
-Jede Verarbeitung personenbezogener Daten ist grundsätzlich unzulässig, es sei denn, einer der abschließend aufgezählten Erlaubnistatbestände des Art. 6 Abs. 1 DSGVO (oder eine andere gesetzliche Grundlage) trägt sie.
+Jede Verarbeitung personenbezogener Daten ist grundsätzlich unzulässig, es sei denn, einer der abschließend aufgezählten Erlaubnistatbestände des Art. 6 Abs. 1 DSGVO (ggf. in Verbindung mit einer anderen gesetzlichen Grundlage) trägt sie.
 :::
 
-Die Erlaubnistatbestände stehen in [Art. 6 Abs. 1 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}. Die Aufzählung ist **abschließend**, und es genügt, wenn *ein* Tatbestand erfüllt ist. Eine doppelte Absicherung ist weder nötig noch sinnvoll: Wer sich gleichzeitig auf Einwilligung und berechtigtes Interesse beruft, schwächt beide Positionen, weil er signalisiert, der eigenen Begründung nicht zu trauen.
+Die Erlaubnistatbestände stehen in [Art. 6 Abs. 1 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}. Die Aufzählung ist **abschließend**. Es genügt, wenn *ein* Tatbestand erfüllt ist.
 
 | Tatbestand | Voraussetzung | Typisches Beispiel |
 |---|---|---|
@@ -82,11 +83,9 @@ Freiwillig, für den bestimmten Fall, in informierter Weise und unmissverständl
 
 **Informiertheit und Bestimmtheit** verlangen, dass die betroffene Person vor der Entscheidung weiß, wer was zu welchem Zweck verarbeitet. Pauschalität schadet: Das VG Berlin hat eine Einwilligung zur Datenweitergabe für unwirksam gehalten, weil den Betroffenen nur Empfänger*kategorien* statt der konkreten Empfänger genannt wurden (VG Berlin, Urt. v. 28.05.2026, Az. 42 K 98/26).
 
-**Widerruflichkeit** nach Art. 7 Abs. 3 DSGVO schließt den Kreis: Die Einwilligung kann jederzeit widerrufen werden, der Widerruf wirkt nur für die Zukunft (*ex nunc*), und er muss **so einfach sein wie die Erteilung**. An dieser Symmetrieforderung scheitern die meisten Cookie-Banner, wie wir gleich sehen werden. Schließlich trägt der Verantwortliche nach Art. 7 Abs. 1 die **Nachweislast**: Er muss belegen können, dass, wann und wofür eingewilligt wurde.
+**Widerruflichkeit** nach Art. 7 Abs. 3 DSGVO schließt den Kreis: Die Einwilligung kann jederzeit widerrufen werden, der Widerruf wirkt nur für die Zukunft (*ex nunc*), und er muss **so einfach sein wie die Erteilung**. An dieser Symmetrieforderung scheitern viele Cookie-Banner, wie wir gleich sehen werden. Schließlich trägt der Verantwortliche nach Art. 7 Abs. 1 die **Nachweislast**: Er muss belegen können, dass, wann und wofür eingewilligt wurde.
 
 Eine Sonderregel gilt für Kinder. Bei Diensten der Informationsgesellschaft, die direkt einem Kind angeboten werden, ist dessen Einwilligung nach Art. 8 Abs. 1 DSGVO erst ab dem vollendeten **16. Lebensjahr** wirksam; darunter bedarf es der Zustimmung der Sorgeberechtigten. Die Mitgliedstaaten dürfen diese Schwelle auf bis zu 13 Jahre absenken; Deutschland hat davon keinen Gebrauch gemacht. Für jede App mit minderjähriger Zielgruppe ist das eine harte Konstruktionsvorgabe.
-
-<!-- ergänzt (nicht im Wiki): Art. 8 DSGVO (Einwilligung Minderjähriger) — kein Normknoten im Wiki vorhanden; Aussage unmittelbar aus dem Normtext. -->
 
 ::: {.quick-check}
 Ein Online-Shop lässt sich beim Anlegen eines Kundenkontos per vorangekreuztem Kästchen die Einwilligung in Werbe-E-Mails erteilen. Was ist der entscheidende Mangel?
@@ -98,7 +97,7 @@ Ein Online-Shop lässt sich beim Anlegen eines Kundenkontos per vorangekreuztem 
 
 ## Cookies und der Zugriff auf das Endgerät
 
-Cookie-Banner sind die sichtbarste Begegnung mit dem Datenschutzrecht überhaupt und zugleich die Stelle, an der die meisten Fehler gemacht werden. Der Grund ist ein dogmatischer: Hier gelten **zwei Regime nebeneinander**, und wer nur eines prüft, liegt falsch.
+Cookie-Banner sind wahrscheinlich die häufigste Form der Begegnung mit dem Datenschutzrecht überhaupt und zugleich eine Stelle, an der viele Fehler gemacht werden. Der Grund ist ein dogmatischer: Hier gelten **zwei Regime nebeneinander**, und wer nur eines prüft, liegt falsch.
 
 Der Zugriff auf das Endgerät richtet sich nach [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html){target="_blank"}, der Art. 5 Abs. 3 der ePrivacy-Richtlinie umsetzt. Das Schutzgut ist hier nicht der Personenbezug, sondern die **Integrität und Vertraulichkeit der Endeinrichtung als solche**. § 25 Abs. 1 TDDDG greift deshalb unabhängig davon, ob die gespeicherte oder ausgelesene Information personenbezogen ist: Ein rein technischer Geräte-Identifier fällt darunter, auch wenn er niemanden identifiziert. Die Norm ist außerdem technologieneutral: Erfasst sind nicht nur Cookies, sondern ebenso Local Storage, Device Fingerprinting und das Auslesen von Kennungen durch App-SDKs.
 
@@ -137,7 +136,7 @@ Abs. 1 stellt die Verarbeitung dieser **besonderen Kategorien** zunächst unter 
 
 Entscheidend ist das Verhältnis zu Art. 6: Art. 9 ist **lex specialis**, verdrängt Art. 6 aber nicht, sondern tritt hinzu. Wer sensible Daten verarbeiten will, braucht **beides**: eine Rechtsgrundlage nach Art. 6 *und* einen Ausnahmetatbestand nach Art. 9 Abs. 2. Diese Ausnahmen sind eng gefasst. Praktisch wichtig sind lit. a (die **ausdrückliche** Einwilligung, ein gesteigertes Erfordernis gegenüber Art. 6 Abs. 1 lit. a) und lit. e (vom Betroffenen **offensichtlich öffentlich gemachte** Daten).
 
-Gerade lit. e wird regelmäßig überdehnt. Der EuGH hat klargestellt, dass das Öffentlichmachen einzelner sensibler Informationen keinen Freibrief für deren unbegrenzte Weiterverarbeitung zu Werbezwecken schafft (EuGH, Urt. v. 04.10.2024, Rs. C-446/21 — *Schrems/Meta*). Ebenso genügt die **mittelbare** Offenbarung: Daten, aus denen sich sensible Merkmale erst durch Rückschluss ergeben, fallen unter Art. 9 (EuGH, Rs. C-184/20 — *Vyriausioji*). Für die Praxis heißt das: Ein Datensatz, der nach Art. 9 unverdächtig aussieht, kann durch Verknüpfung aufhören, es zu sein.
+Gerade lit. e wird regelmäßig überdehnt. Der EuGH hat klargestellt, dass das Öffentlichmachen einzelner sensibler Informationen keinen Freibrief für deren unbegrenzte Weiterverarbeitung zu Werbezwecken schafft (EuGH, Urt. v. 04.10.2024, Rs. C-446/21 — *Schrems/Meta*). Ebenso genügt die **mittelbare** Offenbarung: Daten, aus denen sich sensible Merkmale erst durch Rückschluss ergeben, fallen unter Art. 9 (EuGH, Urt. v. 01.08.2022, Rs. C-184/20 — *Vyriausioji*). Für die Praxis heißt das: Ein Datensatz, der nach Art. 9 unverdächtig aussieht, kann durch Verknüpfung aufhören, es zu sein.
 
 ::: {.widget}
 <iframe src="widgets/kapitel-02/widget-daten-klassifizierung.html" width="100%" height="480px" frameborder="0" title="Klassifizierung sensibler Daten"></iframe>
@@ -187,6 +186,10 @@ Die erste Frage ist die nach der **Rechtsgrundlage**. Einwilligung scheidet prak
 Die zweite Frage ist die der **Zweckbindung**. Daten, die erhoben wurden, damit jemand ein soziales Netzwerk nutzen kann, werden nun für etwas ganz anderes verwendet. Art. 6 Abs. 4 DSGVO verlangt dafür die Prüfung der Zweckvereinbarkeit, unter anderem danach, womit die betroffene Person vernünftigerweise rechnen musste.
 
 Die dritte und konzeptionell interessanteste Frage lautet: **Enthält das Modell selbst personenbezogene Daten?** Erinnern Sie sich an den Dreikriterientest aus Kapitel 1. Lässt sich aus einem Sprachmodell eine spezifische Aussage über eine bestimmte Person ableiten, ist das Kriterium *No Inference* verletzt. Das macht die Modellgewichte noch nicht automatisch personenbezogen, löst aber eine weitere Prüfung aus. Angriffe wie Membership Inference oder Training-Data-Extraction zeigen, dass das keine theoretische Sorge ist. Davon hängt praktisch alles ab: Sind die Gewichte personenbezogen, greifen Löschungs- und Widerspruchsrecht auch gegenüber dem Modell. Offen ist dann die technische Frage, ob *machine unlearning* das überhaupt leisten kann.
+
+In diesem Zusammenhang sollten Sie die Reformbemühungen der EU-Kommission im Blick behalten, die mit dem Vorschlag für eine „Daten-Omnibus-Verordnung" für den Ansatz streitet, eine eigene Rechtsgrundlage im Sinne des berechtigten Interesses für das Training von KI-Modellen mit personenbezogenen Daten zu schaffen.
+
+<!-- Aktualisierungsbedarf vor Semesterbeginn: Stand der Daten-Omnibus-Verordnung prüfen -->
 
 ::: {.drag-exercise}
 Für das Training generativer Modelle mit personenbezogenen Daten stützen sich Anbieter in der Praxis fast durchgängig auf das *berechtigte Interesse* nach Art. 6 Abs. 1 lit. f, weil eine Einwilligung wegen ihrer jederzeitigen *Widerruflichkeit* kaum tragfähig wäre. Anonym ist ein Modell nach der Stellungnahme 28/2024 des EDSA nur, wenn es unwahrscheinlich ist, personenbezogene Daten aus ihm zu *extrahieren* oder sie durch *Abfragen* zu erhalten.

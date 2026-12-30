@@ -21,7 +21,8 @@ faculty: "Fakultät Informatik und Wirtschaftsinformatik"
 # --- Ausgabe-Formate ---
 format:
   moodle-html: default
-  reader-typst: default
+  reader-typst:
+    variant: -smart  # Anführungszeichen unverändert an Typst übergeben (Quarto ab 1.11)
 ---
 
 ::: {.callout-tip title="Lernziele"}
@@ -58,13 +59,13 @@ Eine Stufe schärfer greift die **Datenschutz-Folgenabschätzung** (DSFA) nach [
 - umfangreiche Verarbeitung **besonderer Datenkategorien** (Art. 9) oder von Strafdaten (Art. 10),
 - systematische umfangreiche **Überwachung öffentlich zugänglicher Bereiche**.
 
-Ergänzt wird das durch die Muss-Liste der Datenschutzkonferenz vom 17.10.2018 mit siebzehn weiteren Konstellationen. Inhaltlich verlangt Abs. 7 eine systematische Beschreibung der Verarbeitung, eine Notwendigkeits- und Verhältnismäßigkeitsprüfung, eine Risikoanalyse und die geplanten Abhilfemaßnahmen. Bleibt danach ein hohes Restrisiko bestehen, muss der Verantwortliche nach Art. 36 DSGVO vorab die Aufsichtsbehörde konsultieren. Für KI-Systeme mit Personenbezug ist die DSFA damit faktisch der Regelfall, und sie ist methodisch mit der Grundrechte-Folgenabschätzung des KI-Rechts verwandt.
+Ergänzt wird das durch die [Muss-Liste der Datenschutzkonferenz vom 17.10.2018](https://www.datenschutzkonferenz-online.de/media/ah/20181017_ah_DSK_DSFA_Muss-Liste_Version_1.1_Deutsch.pdf){target="_blank"} mit siebzehn weiteren Konstellationen. Inhaltlich verlangt Abs. 7 eine systematische Beschreibung der Verarbeitung, eine Notwendigkeits- und Verhältnismäßigkeitsprüfung, eine Risikoanalyse und die geplanten Abhilfemaßnahmen. Bleibt danach ein hohes Restrisiko bestehen, muss der Verantwortliche nach Art. 36 DSGVO vorab die Aufsichtsbehörde konsultieren. Für KI-Systeme mit Personenbezug ist die DSFA damit faktisch der Regelfall, und sie ist methodisch mit der Grundrechte-Folgenabschätzung des KI-Rechts verwandt.
 
 ## Technik und Gestaltung
 
 Die Dokumentation sagt, was geschieht. [Art. 32 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"} sagt, wie es abgesichert sein muss. Verantwortliche und Auftragsverarbeiter haben geeignete **technische und organisatorische Maßnahmen** (kurz TOMs) zu treffen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten. Die Norm nennt beispielhaft Pseudonymisierung und Verschlüsselung, die Fähigkeit, Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit der Systeme sicherzustellen, die rasche Wiederherstellbarkeit nach einem Zwischenfall sowie ein Verfahren zur regelmäßigen Überprüfung der Wirksamkeit.
 
-Die Doppelbezeichnung ist wörtlich zu nehmen: *Technische* Maßnahmen wirken am System selbst: Verschlüsselung, Zugriffsprotokollierung, Netzsegmentierung. *Organisatorische* Maßnahmen regeln das Verhalten der Beteiligten: Berechtigungskonzepte, Schulungen, Vier-Augen-Prinzip. Beides zusammen ergibt erst ein Schutzniveau; die beste Verschlüsselung hilft nicht, wenn alle dasselbe Passwort kennen.
+Die Doppelbezeichnung ist wörtlich zu nehmen: *Technische* Maßnahmen wirken am System selbst: Verschlüsselung, Zugriffsprotokollierung, Netzsegmentierung. *Organisatorische* Maßnahmen regeln das Verhalten der Beteiligten: Berechtigungskonzepte, Schulungen, Vier-Augen-Prinzip. Beides zusammen ergibt erst ein Schutzniveau; die beste Verschlüsselung hilft nicht, wenn alle dasselbe Passwort benutzen.
 
 Maßstab ist der **Stand der Technik**. Dieser unbestimmte Rechtsbegriff liegt bewusst zwischen zwei anderen Stufen: oberhalb der „allgemein anerkannten Regeln der Technik" (etablierte, womöglich veraltete Praxis) und unterhalb des „Standes von Wissenschaft und Forschung" (unerprobte Spitzentechnik). Gemeint ist der Entwicklungsstand fortschrittlicher Verfahren, die sich in der Praxis *bewährt* haben. Der Begriff ist dynamisch: Was heute genügt, kann morgen unzureichend sein, denn Verschlüsselungsverfahren altern.
 
@@ -109,7 +110,7 @@ Nach [Art. 37 Abs. 1 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=
 
 Seine Stellung ist bemerkenswert. Nach Art. 38 DSGVO ist er bei der Erfüllung seiner Aufgaben **fachlich weisungsfrei**, berichtet unmittelbar der höchsten Managementebene und darf wegen seiner Aufgabenerfüllung nicht abberufen oder benachteiligt werden. Seine Aufgaben nach Art. 39 sind Unterrichtung, Beratung und **Überwachung** der Einhaltung. Er ist Kontrolleur, nicht Entscheider.
 
-Das wird regelmäßig missverstanden. Der DSB ist **nicht weisungsbefugt**; die rechtliche Verantwortung bleibt beim Verantwortlichen, also bei der Geschäftsführung. Er haftet nicht für deren Entscheidungen, und er kann sie nicht überstimmen. Aus der Überwachungsfunktion folgt zugleich die Grenze des Art. 38 Abs. 6: Andere Aufgaben darf er nur wahrnehmen, soweit daraus **kein Interessenkonflikt** entsteht. Wer selbst über Zwecke und Mittel der Verarbeitung entscheidet, kann sich nicht unabhängig kontrollieren. Geschäftsführung, IT-Leitung und Personalleitung scheiden deshalb aus.
+Das wird regelmäßig missverstanden. Der DSB ist **nicht weisungsbefugt**; die rechtliche Verantwortung bleibt beim Verantwortlichen, also primär bei der Geschäftsführung. Er haftet nicht für deren Entscheidungen, und er kann sie nicht überstimmen. Aus der Überwachungsfunktion folgt zugleich die Grenze des Art. 38 Abs. 6: Andere Aufgaben darf er nur wahrnehmen, soweit daraus **kein Interessenkonflikt** entsteht. Wer selbst über Zwecke und Mittel der Verarbeitung entscheidet, kann sich nicht unabhängig kontrollieren. Geschäftsführung, IT-Leitung und Personalleitung scheiden deshalb aus.
 
 ::: {.quick-check}
 Der Geschäftsführer eines Start-ups mit 25 Beschäftigten möchte die Rolle des Datenschutzbeauftragten selbst übernehmen, um Kosten zu sparen. Geht das?
@@ -129,8 +130,6 @@ Die **Geldbußen** des [Art. 83 DSGVO](https://eur-lex.europa.eu/legal-content/D
 
 Drei Präzisierungen der Rechtsprechung sind wichtig. Erstens setzt ein Bußgeld **Verschulden** voraus; die Behörde muss zumindest Fahrlässigkeit nachweisen (EuGH, Urt. v. 05.12.2023, Rs. C-807/21 — *Deutsche Wohnen*). Zweitens bestimmt sich der umsatzbezogene **Höchstbetrag** nach dem weltweiten Jahresumsatz des Unternehmens im kartellrechtlichen Sinn, gegebenenfalls also nach dem **Konzernumsatz** und nicht nur nach dem Umsatz der bebußten Gesellschaft; dessen Leistungsfähigkeit ist auch bei der Prüfung zu berücksichtigen, ob die Geldbuße wirksam, verhältnismäßig und abschreckend ist (EuGH, Urt. v. 13.02.2025, Rs. C-383/23 — *ILVA*). Drittens gilt für deutsche Behörden eine Besonderheit: Art. 83 Abs. 7 DSGVO überlässt es den Mitgliedstaaten, ob gegen Behörden Geldbußen verhängt werden. Deutschland hat davon Gebrauch gemacht: Nach [§ 43 Abs. 3 BDSG](https://www.gesetze-im-internet.de/bdsg_2018/__43.html){target="_blank"} werden gegen Behörden und sonstige öffentliche Stellen **keine Geldbußen** verhängt. Aufsichtsrechtlich bleiben ihnen gegenüber die übrigen Befugnisse des Art. 58, insbesondere Verwarnung und Verarbeitungsverbot.
 
-<!-- ergänzt (nicht im Wiki): § 30 Abs. 5, Art. 32, 33, 34, 37–39 DSGVO sowie § 38, § 42, § 43 BDSG — für diese Normen existiert kein Wiki-Normknoten; die Aussagen stützen sich unmittelbar auf den Normtext. -->
-
 Daneben, nicht stattdessen, steht der zivilrechtliche Anspruch aus [Art. 82 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679){target="_blank"}. Er hat reine Ausgleichs-, keine Straffunktion und setzt drei Dinge kumulativ voraus: einen Verstoß, einen **tatsächlich erlittenen** Schaden und Kausalität. Ein bloßer Normverstoß genügt also nicht (EuGH, Urt. v. 04.05.2023, Rs. C-300/21 — *Österreichische Post*). Umgekehrt gibt es aber auch **keine Erheblichkeitsschwelle**: Auch geringfügige immaterielle Schäden sind ersatzfähig, und bereits der **Kontrollverlust** über die eigenen Daten kann einen solchen Schaden darstellen. Der BGH hat das im Facebook-Scraping-Komplex konkretisiert und den Schaden für einen kurzzeitigen Kontrollverlust beispielhaft auf rund 100 Euro beziffert (Urt. v. 18.11.2024, Az. VI ZR 10/24). Nach Abs. 3 kann sich der Verantwortliche entlasten, wenn er nachweist, in keinerlei Hinsicht verantwortlich zu sein, was bei nachweislich angemessenen TOMs und sorgfältiger Dienstleisterauswahl gelingen kann. Nach Abs. 4 haften mehrere Beteiligte **gesamtschuldnerisch**: Die betroffene Person kann sich aussuchen, wen sie in Anspruch nimmt.
 
 Schließlich kennt das Recht **strafrechtliche** Sanktionen. § 42 BDSG stellt es unter Strafe, wissentlich nicht allgemein zugängliche personenbezogene Daten einer großen Zahl von Personen unberechtigt einem Dritten zu übermitteln oder auf andere Weise zugänglich zu machen und dabei gewerbsmäßig zu handeln (Abs. 1), sowie solche Daten gegen Entgelt oder in Bereicherungs- beziehungsweise Schädigungsabsicht unbefugt zu verarbeiten oder durch unrichtige Angaben zu erschleichen (Abs. 2). Flankierend schützen §§ 201, 201a StGB die Vertraulichkeit des Wortes und den höchstpersönlichen Lebensbereich bei Bildaufnahmen; § 203 StGB sanktioniert die Verletzung von Privatgeheimnissen durch Berufsgeheimnisträger.
@@ -146,7 +145,7 @@ Das Krankenhaus K speichert digitale Patientenakten auf einem unverschlüsselten
 
 **2. Art. 33: Meldung an die Aufsichtsbehörde.** Die Meldung nach fünf Tagen ist verspätet. Geschuldet war sie unverzüglich, möglichst binnen 72 Stunden; ein Ausnahmefall liegt fern, weil der Verlust von Gesundheitsdaten ersichtlich ein Risiko begründet.
 
-**3. Art. 34: Benachrichtigung der Betroffenen.** Sie ist hier zusätzlich geschuldet, weil ein *hohes* Risiko vorliegt. Die Ausnahme des Abs. 3 lit. a greift gerade nicht: Die Daten waren unverschlüsselt. Hätte K verschlüsselt, wäre die Benachrichtigung entbehrlich gewesen. Das zeigt anschaulich, wie TOMs und Meldepflichten zusammenhängen.
+**3. Art. 34: Benachrichtigung der Betroffenen.** Sie ist hier zusätzlich geschuldet, weil ein *hohes* Risiko vorliegt. Die Ausnahme des Abs. 3 lit. a greift gerade nicht: Die Daten waren unverschlüsselt. Hätte K sicher verschlüsselt, wäre die Benachrichtigung entbehrlich gewesen. Das zeigt anschaulich, wie TOMs und Meldepflichten zusammenhängen.
 
 **4. Sanktionen von drei Seiten.** Für die Verstöße gegen Art. 32 bis 34 gilt nach Art. 83 Abs. 4 ein Rahmen bis zu 10 Millionen Euro oder 2 Prozent des weltweiten Jahresumsatzes. Das ungeschützte Laufwerk verletzt zugleich den Grundsatz der Integrität und Vertraulichkeit (Art. 5 Abs. 1 lit. f); dafür reicht der Rahmen nach Art. 83 Abs. 5 bis zu 20 Millionen Euro oder 4 Prozent. Maßgeblich ist jeweils der höhere Betrag, und der Gesamtbetrag richtet sich nach dem schwerwiegendsten Verstoß (Art. 83 Abs. 3). Bei einem öffentlich-rechtlichen Träger ist zuvor zu prüfen, ob § 43 Abs. 3 BDSG oder Landesrecht ein Bußgeld ausschließt. Verschulden liegt angesichts des strukturellen Versagens jedenfalls als Fahrlässigkeit vor. Die Patienten können nach Art. 82 Schadensersatz wegen des Kontrollverlusts über ihre Gesundheitsdaten verlangen, ohne dass es auf eine Erheblichkeitsschwelle ankäme; eine Exkulpation nach Abs. 3 scheidet aus, weil K die Lücke selbst zu verantworten hat. Patientendaten unterliegen zwar der ärztlichen Schweigepflicht; § 203 StGB setzt aber Vorsatz voraus (§ 15 StGB) und ist für die Klinikleitung bei bloßem Organisationsversagen nicht einschlägig.
 
@@ -180,7 +179,7 @@ Damit schließt sich der Kreis dieser vier Einheiten. Wir sind vom Schutzgut der
 - Bundesdatenschutzgesetz (BDSG), §§ 4, 38, 42, 43. <https://www.gesetze-im-internet.de/bdsg_2018/>
 - Strafgesetzbuch, §§ 201, 201a, 203. <https://www.gesetze-im-internet.de/stgb/>
 - Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder, Standard-Datenschutzmodell. <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>
-- Datenschutzkonferenz, Liste der Verarbeitungstätigkeiten mit DSFA-Pflicht v. 17.10.2018.
+- Datenschutzkonferenz, Liste der Verarbeitungstätigkeiten mit DSFA-Pflicht, Version 1.1 v. 17.10.2018. <https://www.datenschutzkonferenz-online.de/media/ah/20181017_ah_DSK_DSFA_Muss-Liste_Version_1.1_Deutsch.pdf>
 
 ### Rechtsprechung
 

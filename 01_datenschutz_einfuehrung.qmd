@@ -21,7 +21,8 @@ faculty: "Fakultät Informatik und Wirtschaftsinformatik"
 # --- Ausgabe-Formate ---
 format:
   moodle-html: default
-  reader-typst: default
+  reader-typst:
+    variant: -smart  # Anführungszeichen unverändert an Typst übergeben (Quarto ab 1.11)
 ---
 
 ::: {.callout-tip title="Lernziele"}

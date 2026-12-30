@@ -7,5 +7,6 @@
 
 # Quarto / Render-Artefakte
 *_files
+.quarto/
 # Wiki-Symlink (maschinen-lokal, siehe _curriculum.md)
 wiki
