@@ -193,7 +193,6 @@ Damit ist der Blick von außen auf die Verarbeitung vollständig: Die betroffene
 ### Rechtsprechung
 
 - EuGH, Urt. v. 13.05.2014, Rs. C-131/12 (Google Spain) — Recht auf Vergessenwerden
-- EuGH, Urt. v. 20.12.2017, Rs. C-434/16 (Nowak) — Prüfungsarbeiten als personenbezogene Daten
 - EuGH, Urt. v. 12.01.2023, Rs. C-154/21 — konkrete Empfänger statt Kategorien
 - EuGH, Urt. v. 04.05.2023, Rs. C-487/21 (Österreichische Datenschutzbehörde und CRIF) — Kopie als originalgetreue Reproduktion
 - EuGH, Urt. v. 22.06.2023, Rs. C-579/21 (Pankki S) — Auskunft über Zeitpunkt und Zwecke von Datenabfragen
