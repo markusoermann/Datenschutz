@@ -225,7 +225,7 @@ Das Kurs-Wiki ist **verbindliche Quelle für Definitionen und Normaussagen**; Di
 
 ## Offene Punkte
 
-- ❓ **Normstand vor Semesterbeginn prüfen (März 2027).** Zu beobachten: der datenschutzrechtliche Teil des Digital-Omnibus-Pakets (Änderungen an DSGVO-Begriffsbestimmungen, Verlagerung der Cookie-Regelung aus der ePrivacy-RL, mögliche Rechtsgrundlage für KI-Training). Das Wiki führt bislang **nur** die Digital-Omnibus-Verordnung zur KI (VO (EU) 2026/1744); eine DSGVO-Novelle ist dort nicht verzeichnet. Vor dem Semester: `Aktualisiere Wiki: Digital Omnibus Datenschutz`, dann Kapitel 1, 2 und 3 nachziehen.
+- ❓ **Normstand vor Semesterbeginn prüfen (März 2027).** Zu beobachten: der Daten-Omnibus, Kommissionsvorschlag COM(2025) 837 (Änderungen an DSGVO-Begriffsbestimmungen, Verlagerung der Cookie-Regelung aus der ePrivacy-RL, mögliche Rechtsgrundlage für KI-Training). Das Wiki führt bislang **nur** die Digital-Omnibus-Verordnung zur KI (VO (EU) 2026/1744); eine DSGVO-Novelle ist dort nicht verzeichnet. Vor dem Semester: `Aktualisiere Wiki: Digital Omnibus Datenschutz`, dann Kapitel 1, 2 und 3 nachziehen.
 - ❓ **Zenodo-Release.** Nach Abschluss der Überarbeitung ein Release `v2.0.0 (SoSe 27)` erzeugen und DOI in `Readme.md` und `index.qmd` nachführen.
 - ❓ **Rückportierung prüfen:** Verbesserungen aus dieser Auflage ggf. in `GRC-E` Kap. 2–4 zurückspielen.
 - ✅ 2026-12-15: Themenauswahl, Kohorte, Vier-Kapitel-Schnitt, Verzicht auf Fallunternehmen, 90 Min. Selbststudium entschieden.

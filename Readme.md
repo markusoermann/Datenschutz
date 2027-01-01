@@ -19,7 +19,7 @@ Das Repository umfasst vier Kapitel, die den Datenschutzteil des Moduls abbilden
 
 Kursweite Festlegungen — Kohorte, Lernziele, Terminologie, Themenauswahl — stehen in [`_curriculum.md`](_curriculum.md).
 
-**Normstand:** Dezember 2026. Vor Semesterbeginn ist zu prüfen, ob der datenschutzrechtliche Teil des Digital-Omnibus-Pakets Änderungen an der DSGVO gebracht hat (siehe *Offene Punkte* im Curriculum).
+**Normstand:** Dezember 2026. Vor Semesterbeginn ist zu prüfen, ob der Daten-Omnibus (Kommissionsvorschlag COM(2025) 837) Änderungen an der DSGVO gebracht hat (siehe *Offene Punkte* im Curriculum).
 
 ## 🛠 Interaktive Elemente (Widgets)
 
