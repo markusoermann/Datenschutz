@@ -187,9 +187,9 @@ Die zweite Frage ist die der **Zweckbindung**. Daten, die erhoben wurden, damit 
 
 Die dritte und konzeptionell interessanteste Frage lautet: **Enthält das Modell selbst personenbezogene Daten?** Erinnern Sie sich an den Dreikriterientest aus Kapitel 1. Lässt sich aus einem Sprachmodell eine spezifische Aussage über eine bestimmte Person ableiten, ist das Kriterium *No Inference* verletzt. Das macht die Modellgewichte noch nicht automatisch personenbezogen, löst aber eine weitere Prüfung aus. Angriffe wie Membership Inference oder Training-Data-Extraction zeigen, dass das keine theoretische Sorge ist. Davon hängt praktisch alles ab: Sind die Gewichte personenbezogen, greifen Löschungs- und Widerspruchsrecht auch gegenüber dem Modell. Offen ist dann die technische Frage, ob *machine unlearning* das überhaupt leisten kann.
 
-In diesem Zusammenhang sollten Sie die Reformbemühungen der EU-Kommission im Blick behalten, die mit dem Vorschlag für eine „Daten-Omnibus-Verordnung" für den Ansatz streitet, eine eigene Rechtsgrundlage im Sinne des berechtigten Interesses für das Training von KI-Modellen mit personenbezogenen Daten zu schaffen.
+In diesem Zusammenhang sollten Sie die Reformbemühungen der EU-Kommission im Blick behalten, die mit dem Vorschlag für eine „Digital-Omnibus-Verordnung" für den Ansatz streitet, eine eigene Rechtsgrundlage im Sinne des berechtigten Interesses für das Training von KI-Modellen mit personenbezogenen Daten zu schaffen.
 
-<!-- Aktualisierungsbedarf vor Semesterbeginn: Stand der Daten-Omnibus-Verordnung prüfen -->
+<!-- Aktualisierungsbedarf vor Semesterbeginn: Stand der Digital-Omnibus-Verordnung prüfen -->
 
 ::: {.drag-exercise}
 Für das Training generativer Modelle mit personenbezogenen Daten stützen sich Anbieter in der Praxis fast durchgängig auf das *berechtigte Interesse* nach Art. 6 Abs. 1 lit. f, weil eine Einwilligung wegen ihrer jederzeitigen *Widerruflichkeit* kaum tragfähig wäre. Anonym ist ein Modell nach der Stellungnahme 28/2024 des EDSA nur, wenn es unwahrscheinlich ist, personenbezogene Daten aus ihm zu *extrahieren* oder sie durch *Abfragen* zu erhalten.
